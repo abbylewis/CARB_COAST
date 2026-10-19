@@ -46,7 +46,7 @@ load_meta <- function(file) {
 # Note that this doesn't contain CH4
 
 # All files
-files_FN <- list.files(here::here("01a_Raw_data", "FluxNet"),
+files_FN <- list.files(here::here("01a_Raw_data", "AmeriFlux", "FluxNet"),
                        recursive = T, pattern = ".csv",
                        full.names = T)
 
@@ -67,10 +67,10 @@ write_csv(flux_data_clean, here::here("01b_Compiled_data", "Ameriflux_FN.csv"))
 
 # All files
 files_FN_CH4 <- c(
-  list.files(here::here("01a_Raw_data", "US-EKH_US-EKN_US-EKP _FCH4_gapfilled"),
+  list.files(here::here("01a_Raw_data", "AmeriFlux", "US-EKH_US-EKN_US-EKP _FCH4_gapfilled"),
              recursive = T, pattern = "FCH4_halfhourly.csv",
              full.names = T),
-  list.files(here::here("01a_Raw_data", "CADelta_SFBay_FCH4_gapfilled"),
+  list.files(here::here("01a_Raw_data", "AmeriFlux", "CADelta_SFBay_FCH4_gapfilled"),
              recursive = T, pattern = "FCH4_halfhourly.csv",
              full.names = T)
 )
@@ -95,7 +95,7 @@ write_csv(flux_data_FN_CH4_clean,
 
 #### BASE DATA ####
 
-files_BASE <- list.files(here::here("01a_Raw_data", "BASE"),
+files_BASE <- list.files(here::here("01a_Raw_data", "AmeriFlux", "BASE"),
                          recursive = T, pattern = ".csv",
                          full.names = T)
 
@@ -198,7 +198,7 @@ metadata <- files_meta %>%
   map(load_meta) %>%
   bind_rows()
 
-manual <- read_csv(here::here("01a_Raw_data", "Metadata_manual.csv"))
+manual <- read_csv(here::here("01a_Raw_data", "AmeriFlux", "Metadata_manual.csv"))
 
 date_range <- comb_data %>%
   group_by(SITE_ID) %>%

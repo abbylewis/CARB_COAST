@@ -26,7 +26,7 @@ california <- states %>%
   filter(name == "California")
 
 # Counties and CDFW regions
-counties <- st_read(here::here("01a_Raw_data", "ca_counties", "CA_Counties.shp")) %>%
+counties <- st_read(here::here("01a_Raw_data", "CA_counties", "CA_Counties.shp")) %>%
   mutate(Region = case_when(
     NAME %in% c("Del Norte", "Humboldt", "Lassen", "Mendocino", "Modoc",
                 "Shasta", "Siskiyou", "Tehama", "Trinity") ~ "Northern",
@@ -46,13 +46,13 @@ counties <- st_read(here::here("01a_Raw_data", "ca_counties", "CA_Counties.shp")
 
 # HUC-8 watersheds
 huc8 <- st_read(
-  here::here("01a_Raw_data", "WBD_18_HU2_Shape", "Shape", "WBDHU8.shp"),
+  here::here("01a_Raw_data", "HU_watersheds", "Shape", "WBDHU8.shp"),
   quiet = TRUE
 )
 
 # Wetland parcels
 wetlands_focal <- st_read(
-  here::here("01a_Raw_data", "HU8_18060015_Watershed", "HU8_18060015_Wetlands.shp")
+  here::here("01a_Raw_data", "Wetland_parcels", "HU8_18060015_Watershed", "HU8_18060015_Wetlands.shp")
 ) %>%
   filter(WETLAND_TY %in% c(
     "Estuarine and Marine Wetland",
