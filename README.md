@@ -4,11 +4,11 @@ Shared repository for the COASTal Wetland Assessment of California (COAST) proje
 
 ## Contact
 
-Patty Oikawa ([patty.oikawa\@csueastbay.edu](mailto:patty.oikawa@csueastbay.edu){.email})
+Patty Oikawa ([patty.oikawa\@csueastbay.edu](mailto:patty.oikawa@csueastbay.edu))
 
-Jim Holmquist ([HolmquistJ\@si.edu](mailto:HolmquistJ@si.edu){.email})
+Jim Holmquist ([HolmquistJ\@si.edu](mailto:HolmquistJ@si.edu))
 
-Abby Lewis ([abigail.sl.lewis\@gmail.com](mailto:abigail.sl.lewis@gmail.com){.email})
+Abby Lewis ([abigail.sl.lewis\@gmail.com](mailto:abigail.sl.lewis@gmail.com))
 
 ## Repository organization
 
