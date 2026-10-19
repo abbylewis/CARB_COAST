@@ -14,7 +14,7 @@ cal_val <- read_csv(
   here::here("01b_Compiled_data", "calibration_validation_PEPRMT.csv"))
 
 oikawa <- read_csv(
-  here::here("01a_Raw_data", "All_sites_master.csv")) %>%
+  here::here("01a_Raw_data", "Oikawa_et_al_2024", "All_sites_master.csv")) %>%
   mutate(SITE_ID = replace_values(site_char,
                                   "US_EDN"~"US-EDN",
                                   "US_SRR"~"US-Srr"))
@@ -141,6 +141,7 @@ final <- readRDS(here::here("01b_Compiled_data",
 
 # Preserve variable factor levels
 variable_levels <- levels(final$Variable)
+var_type_levels <- levels(final$Var_type)
 
 final <- final %>%
   left_join(oikawa_presence,

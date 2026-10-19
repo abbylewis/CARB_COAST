@@ -28,20 +28,20 @@ metadata <- read_csv(here::here("01b_Compiled_data", "Ameriflux_metadata.csv"),
 #### DEFINE VARIABLE NAMES ####
 
 unit_dictionary <- tibble::tribble(
-  ~Variable,             ~label_figure,         ~label_df,
-  "NEE_VUT_MEAN",        "NEE",                 "NEE_umol_m2_s",
-  "GPP_DT_VUT_MEAN",     "GPP",                 "GPP_umol_m2_s",
-  "RECO_DT_VUT_MEAN",    "RECO",                "RECO_umol_m2_s",
-  "FCH4_F",              "CH4",                 "CH4_nmol_m2_s",
-  "TA_F",                "TA",                  "AirTemp_C",
-  "SW_IN_F",             "SW",                  "SW_W_m2",
-  "WTD",                 "WTD (AmeriFlux)",     "WTD_m",
-  "Gage height (ft)",    "Gage height (USGS)",  "GageHeight_ft_USGS",
-  "COND_WATER",          "Cond. (AmeriFlux)",   "Conductivity_uS_cm",
-  "Salinity (ppt)",      "Sal. (USGS)",         "Salinity_ppt_USGS",
-  "Sp. cond. (uS/cm)",   "Cond. (USGS)",        "SpCond_uS_cm_USGS",
-  "Specific conductance (uS/cm)","Cond. (USGS)","SpCond_uS_cm_USGS",
-  "Nitrate (mg/L)",      "Nitrate (USGS)",      "Nitrate_mg_L_USGS"
+  ~Variable,             ~label_figure,         ~label_df,            ~var_type,
+  "NEE_VUT_MEAN",        "NEE",                 "NEE_umol_m2_s",      "co2",
+  "GPP_DT_VUT_MEAN",     "GPP",                 "GPP_umol_m2_s",      "co2",
+  "RECO_DT_VUT_MEAN",    "RECO",                "RECO_umol_m2_s",     "co2",
+  "FCH4_F",              "CH4",                 "CH4_nmol_m2_s",      "ch4",
+  "TA_F",                "TA",                  "AirTemp_C",          "af_driver",
+  "SW_IN_F",             "SW",                  "SW_W_m2",            "af_driver",
+  "WTD",                 "WTD (AmeriFlux)",     "WTD_m",              "WT",
+  "Gage height (ft)",    "Gage height (USGS)",  "GageHeight_ft_USGS", "WT",
+  "COND_WATER",          "Cond. (AmeriFlux)",   "Conductivity_uS_cm", "sal",
+  "Salinity (ppt)",      "Sal. (USGS)",         "Salinity_ppt_USGS",  "sal",
+  "Sp. cond. (uS/cm)",   "Cond. (USGS)",        "SpCond_uS_cm_USGS",  "sal",
+  "Specific conductance (uS/cm)","Cond. (USGS)","SpCond_uS_cm_USGS",  "sal",
+  "Nitrate (mg/L)",      "Nitrate (USGS)",      "Nitrate_mg_L_USGS",  "no3"
 )
 
 
@@ -180,7 +180,12 @@ write_csv(all_data_means,
 final <- all_data_presence %>%
   mutate(Variable = factor(Variable,
                            levels = rev(unit_dictionary$label_df),
-                           labels = rev(unit_dictionary$label_figure))) %>%
+                           labels = rev(unit_dictionary$label_figure)),
+         Var_type = recode_values(Variable,
+                                  from = rev(unit_dictionary$label_figure),
+                                  to = rev(unit_dictionary$var_type)),
+         Var_type = factor(Var_type, 
+                           levels = unique(rev(unit_dictionary$var_type)))) %>%
   filter(!is.na(Variable)) %>%
   mutate(group = ifelse(grepl("hsm|srr|tw1|tw5", SITE_ID, ignore.case = T),
                         "group1",
