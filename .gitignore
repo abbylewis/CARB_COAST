@@ -1,0 +1,9 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+CARB_invoices
+03_Figures
+01a_Raw_data/BASE
+01a_Raw_data/FluxNet
+01a_Raw_data/CADelta_SFBay_FCH4_gapfilled
