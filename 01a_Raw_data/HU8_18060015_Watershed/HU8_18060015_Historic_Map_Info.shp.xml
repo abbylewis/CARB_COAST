@@ -1,0 +1,694 @@
+<?xml version="1.0"?>
+<metadata xml:lang="en">
+	<Esri>
+		<CreaDate>20240411</CreaDate>
+		<CreaTime>13012200</CreaTime>
+		<ArcGISFormat>1.0</ArcGISFormat>
+		<SyncOnce>FALSE</SyncOnce>
+		<DataProperties>
+			<itemProps>
+				<itemLocation>
+					<linkage Sync="TRUE">file://\\IFW3NSST-STORE1\nwi-temp\FWS\Extracts\May2026\Watershed_Extracts\CONUS_HU8\HU8_18060015_Watershed\HU8_18060015_Historic_Map_Info.shp</linkage>
+					<protocol Sync="TRUE">Local Area Network</protocol>
+				</itemLocation>
+				<itemName Sync="TRUE">HU8_18060015_Historic_Map_Info</itemName>
+				<nativeExtBox>
+					<westBL Sync="TRUE">-2416246.340000</westBL>
+					<eastBL Sync="TRUE">2340582.310000</eastBL>
+					<southBL Sync="TRUE">268335.510000</southBL>
+					<northBL Sync="TRUE">3191625.330000</northBL>
+					<exTypeCode Sync="TRUE">1</exTypeCode>
+				</nativeExtBox>
+				<itemSize Sync="TRUE">0.000</itemSize>
+				<imsContentType export="False">002</imsContentType>
+			</itemProps>
+			<coordRef>
+				<type Sync="TRUE">Projected</type>
+				<geogcsn Sync="TRUE">GCS_North_American_1983</geogcsn>
+				<csUnits Sync="TRUE">Linear Unit: Meter (1.000000)</csUnits>
+				<projcsn Sync="TRUE">NAD_1983_Albers</projcsn>
+				<peXml Sync="TRUE">&lt;ProjectedCoordinateSystem xsi:type='typens:ProjectedCoordinateSystem' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:typens='http://www.esri.com/schemas/ArcGIS/3.5.0'&gt;&lt;WKT&gt;PROJCS[&amp;quot;NAD_1983_Albers&amp;quot;,GEOGCS[&amp;quot;GCS_North_American_1983&amp;quot;,DATUM[&amp;quot;D_North_American_1983&amp;quot;,SPHEROID[&amp;quot;GRS_1980&amp;quot;,6378137.0,298.257222101]],PRIMEM[&amp;quot;Greenwich&amp;quot;,0.0],UNIT[&amp;quot;Degree&amp;quot;,0.0174532925199433]],PROJECTION[&amp;quot;Albers&amp;quot;],PARAMETER[&amp;quot;False_Easting&amp;quot;,0.0],PARAMETER[&amp;quot;False_Northing&amp;quot;,0.0],PARAMETER[&amp;quot;Central_Meridian&amp;quot;,-96.0],PARAMETER[&amp;quot;Standard_Parallel_1&amp;quot;,29.5],PARAMETER[&amp;quot;Standard_Parallel_2&amp;quot;,45.5],PARAMETER[&amp;quot;Latitude_Of_Origin&amp;quot;,23.0],UNIT[&amp;quot;Meter&amp;quot;,1.0]]&lt;/WKT&gt;&lt;XOrigin&gt;-16901100&lt;/XOrigin&gt;&lt;YOrigin&gt;-6972200&lt;/YOrigin&gt;&lt;XYScale&gt;266467840.99085236&lt;/XYScale&gt;&lt;ZOrigin&gt;-100000&lt;/ZOrigin&gt;&lt;ZScale&gt;10000&lt;/ZScale&gt;&lt;MOrigin&gt;-100000&lt;/MOrigin&gt;&lt;MScale&gt;10000&lt;/MScale&gt;&lt;XYTolerance&gt;0.001&lt;/XYTolerance&gt;&lt;ZTolerance&gt;0.001&lt;/ZTolerance&gt;&lt;MTolerance&gt;0.001&lt;/MTolerance&gt;&lt;HighPrecision&gt;true&lt;/HighPrecision&gt;&lt;/ProjectedCoordinateSystem&gt;</peXml>
+			</coordRef>
+			<lineage>
+				<Process ToolSource="c:\program files\arcgis\pro\Resources\ArcToolbox\toolboxes\Data Management Tools.tbx\CopyMultiple" Date="20240411" Time="131749">CopyMultiple "M:\FWS_MGD\FGD_export\Older_exports\Put_here_4_9_2024\CONUS_wetlands.gdb\CONUS_public_datasets\CONUS_public_hist_map_info FeatureClass;M:\FWS_MGD\FGD_export\Older_exports\Put_here_4_9_2024\CONUS_wetlands.gdb\CONUS_public_datasets\CONUS_public_hist_metadata FeatureClass;M:\FWS_MGD\FGD_export\Older_exports\Put_here_4_9_2024\CONUS_wetlands.gdb\CONUS_public_datasets\CONUS_public_metadata FeatureClass;M:\FWS_MGD\FGD_export\Older_exports\Put_here_4_9_2024\CONUS_wetlands.gdb\CONUS_public_datasets\CONUS_public_metadata_dissolve FeatureClass;M:\FWS_MGD\FGD_export\Older_exports\Put_here_4_9_2024\CONUS_wetlands.gdb\CONUS_public_datasets\CONUS_public_points_of_interest FeatureClass;M:\FWS_MGD\FGD_export\Older_exports\Put_here_4_9_2024\CONUS_wetlands.gdb\CONUS_public_datasets\CONUS_public_rip_metadata FeatureClass" M:\FWS_MGD\FGD_export\Current_exports\New_export_processing\CONUS_wetlands.gdb\CONUS_public_datasets CONUS_public_hist_map_info;CONUS_public_hist_metadata;CONUS_public_metadata;CONUS_public_metadata_dissolve;CONUS_public_points_of_interest;CONUS_public_rip_metadata "CONUS_public_hist_map_info FeatureClass CONUS_public_hist_map_info #;CONUS_public_hist_metadata FeatureClass CONUS_public_hist_metadata #;CONUS_public_metadata FeatureClass CONUS_public_metadata #;CONUS_public_metadata_dissolve FeatureClass CONUS_public_metadata_dissolve #;CONUS_public_points_of_interest FeatureClass CONUS_public_points_of_interest #;CONUS_public_rip_metadata FeatureClass CONUS_public_rip_metadata #"</Process>
+				<Process ToolSource="c:\program files\arcgis\pro\Resources\ArcToolbox\toolboxes\Analysis Tools.tbx\PairwiseClip" Date="20260424" Time="191934">PairwiseClip \\IFW3NSST-STORE1\NWI-Offsite\FWS_MGD\FGD_export\Current_exports\New_export_processing\CONUS_wetlands.gdb\CONUS_public_datasets\CONUS_public_hist_map_info memory\HU8_18060015_temp C:\Temp\GIS\Projects\ClipChecks\Scratch.gdb\HU8_18060015_Historic_Map_Info_clip #</Process>
+				<Process ToolSource="c:\program files\arcgis\pro\Resources\ArcToolbox\toolboxes\Data Management Tools.tbx\CopyFeatures" Date="20260424" Time="191945">CopyFeatures C:\Temp\GIS\Projects\ClipChecks\Scratch.gdb\HU8_18060015_Historic_Map_Info_clip \\IFW3NSST-STORE1\nwi-temp\FWS\Extracts\May2026\Watershed_Extracts\CONUS_HU8\HU8_18060015_Watershed\HU8_18060015_Historic_Map_Info.shp # # # #</Process>
+			</lineage>
+		</DataProperties>
+		<SyncDate>20260424</SyncDate>
+		<SyncTime>19194400</SyncTime>
+		<ModDate>20260424</ModDate>
+		<ModTime>19194400</ModTime>
+		<scaleRange>
+			<minScale>150000000</minScale>
+			<maxScale>5000</maxScale>
+		</scaleRange>
+	</Esri>
+	<mdLang>
+		<languageCode value="eng" Sync="TRUE">
+		</languageCode>
+		<countryCode value="CAN" Sync="TRUE">
+		</countryCode>
+	</mdLang>
+	<mdChar>
+		<CharSetCd value="004">
+		</CharSetCd>
+	</mdChar>
+	<mdHrLv>
+		<ScopeCd value="005">
+		</ScopeCd>
+	</mdHrLv>
+	<mdHrLvName Sync="TRUE">dataset</mdHrLvName>
+	<mdContact>
+		<rpOrgName>U.S. Fish and Wildlife Service</rpOrgName>
+		<rpCntInfo>
+			<cntPhone>
+				<voiceNum>608-238-9333</voiceNum>
+			</cntPhone>
+			<cntAddress addressType="both">
+				<delPoint>505 Science Drive</delPoint>
+				<city>Madison</city>
+				<adminArea>WI</adminArea>
+				<postCode>53711</postCode>
+				<country>US</country>
+				<eMailAdd>wetlands_team@fws.gov</eMailAdd>
+			</cntAddress>
+		</rpCntInfo>
+		<role>
+			<RoleCd value="007">
+			</RoleCd>
+		</role>
+		<rpIndName>NWI Data Team</rpIndName>
+	</mdContact>
+	<mdDateSt Sync="FALSE">20260501</mdDateSt>
+	<mdStanName>ArcGIS Metadata</mdStanName>
+	<mdStanVer>1.0</mdStanVer>
+	<distInfo>
+		<distributor>
+			<distorCont>
+				<rpOrgName>U.S. Fish and Wildlife Service</rpOrgName>
+				<rpPosName>Wetlands Database Administrator</rpPosName>
+				<rpCntInfo>
+					<cntPhone>
+						<voiceNum>608-238-9333</voiceNum>
+						<faxNum>608-238-9334</faxNum>
+					</cntPhone>
+					<cntAddress addressType="both">
+						<delPoint>505 Science Drive</delPoint>
+						<delPoint>Suite A</delPoint>
+						<city>Madison</city>
+						<adminArea>WI</adminArea>
+						<postCode>53711</postCode>
+						<country>US</country>
+						<eMailAdd>wetlands_team@fws.gov</eMailAdd>
+					</cntAddress>
+				</rpCntInfo>
+				<role>
+					<RoleCd value="005">
+					</RoleCd>
+				</role>
+			</distorCont>
+			<distorOrdPrc>
+				<resFees>There is no charge for the online option.  Requests for large amounts of data are handled on a cost reimbursable basis.</resFees>
+				<ordInstr>https://www.fws.gov/wetlands/Data/Data-Download.html</ordInstr>
+			</distorOrdPrc>
+			<distorFormat>
+				<formatName>ESRI Shapefile or Personal Geodatabase</formatName>
+			</distorFormat>
+			<distorTran>
+				<offLineMed>
+					<medName>
+						<MedNameCd value="cd-rom or dvd">
+						</MedNameCd>
+					</medName>
+				</offLineMed>
+			</distorTran>
+		</distributor>
+		<distTranOps>
+			<onLineSrc>
+				<linkage>https://www.fws.gov/wetlands/index.html</linkage>
+			</onLineSrc>
+		</distTranOps>
+		<distFormat>
+			<formatName Sync="TRUE">File Geodatabase Feature Class</formatName>
+		</distFormat>
+	</distInfo>
+	<dataIdInfo>
+		<idCitation>
+			<resTitle>National Wetlands Inventory - Wetlands Historic Map Info</resTitle>
+			<date>
+				<pubDate>2026-05-01T00:00:00</pubDate>
+			</date>
+			<citRespParty>
+				<rpOrgName>U.S. Fish and Wildlife Service</rpOrgName>
+				<role>
+					<RoleCd value="006">
+					</RoleCd>
+				</role>
+			</citRespParty>
+			<citRespParty>
+				<rpOrgName>U.S. Fish and Wildlife Service</rpOrgName>
+				<rpCntInfo>
+					<cntAddress addressType="both">
+						<city>Madison</city>
+						<adminArea>WI</adminArea>
+						<postCode>53711</postCode>
+						<delPoint>505 Science Drive</delPoint>
+					</cntAddress>
+				</rpCntInfo>
+				<role>
+					<RoleCd value="010">
+					</RoleCd>
+				</role>
+				<rpIndName>NWI Data Team</rpIndName>
+			</citRespParty>
+			<presForm>
+				<PresFormCd value="005">
+				</PresFormCd>
+				<fgdcGeoform>vector digital data</fgdcGeoform>
+			</presForm>
+		</idCitation>
+		<idAbs>&lt;DIV STYLE="text-align:Left;"&gt;&lt;DIV&gt;&lt;DIV&gt;&lt;P&gt;&lt;SPAN&gt;This data set represents the extent and location of historic wetland map reports generated by the U.S. Fish and Wildlife Service, cooperators, and contractors.  These reports contain general information on the geography, climate, soils, vegetation and wetland communities of mapped area.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;&lt;/DIV&gt;&lt;/DIV&gt;</idAbs>
+		<idPurp>The purpose of the historic map information documents is to provide general information regarding the production of National Wetlands Inventory maps and wetlands found within a relatively similar geographic area.  These reports are not intended to include descriptions of all wetlands found in the area nor provide complete plant species information.</idPurp>
+		<idStatus>
+			<ProgCd value="001">
+			</ProgCd>
+		</idStatus>
+		<idPoC>
+			<rpOrgName>U.S. Fish and Wildlife Service</rpOrgName>
+			<rpPosName>National Standards and Support Team</rpPosName>
+			<rpCntInfo>
+				<cntPhone>
+					<voiceNum>608-238-9333</voiceNum>
+					<faxNum>608-239-9334</faxNum>
+				</cntPhone>
+				<cntAddress addressType="both">
+					<delPoint>505 Science Drive</delPoint>
+					<delPoint>Suite A</delPoint>
+					<city>Madison</city>
+					<adminArea>WI</adminArea>
+					<postCode>53711</postCode>
+					<country>US</country>
+					<eMailAdd>wetlands_team@fws.gov</eMailAdd>
+				</cntAddress>
+			</rpCntInfo>
+			<role>
+				<RoleCd value="007">
+				</RoleCd>
+			</role>
+		</idPoC>
+		<resMaint>
+			<maintFreq>
+				<MaintFreqCd value="none">
+				</MaintFreqCd>
+			</maintFreq>
+		</resMaint>
+		<graphOver>
+			<bgFileDesc>Topical overlay showing the extent of historic map reports.</bgFileDesc>
+			<bgFileName>N/A</bgFileName>
+			<bgFileType>N/A</bgFileType>
+		</graphOver>
+		<placeKeys>
+			<keyword>Alabama</keyword>
+			<keyword>Alaska</keyword>
+			<keyword>Arizona</keyword>
+			<keyword>Arkansas</keyword>
+			<keyword>California</keyword>
+			<keyword>Colorado</keyword>
+			<keyword>Connecticut</keyword>
+			<keyword>Delaware</keyword>
+			<keyword>District of Columbia</keyword>
+			<keyword>Florida</keyword>
+			<keyword>Georgia</keyword>
+			<keyword>Guam</keyword>
+			<keyword>Hawaii</keyword>
+			<keyword>Idaho</keyword>
+			<keyword>Illinois</keyword>
+			<keyword>Indiana</keyword>
+			<keyword>Iowa</keyword>
+			<keyword>Kansas</keyword>
+			<keyword>Kentucky</keyword>
+			<keyword>Louisiana</keyword>
+			<keyword>Maine</keyword>
+			<keyword>Maryland</keyword>
+			<keyword>Massachusetts</keyword>
+			<keyword>Michigan</keyword>
+			<keyword>Minnesota</keyword>
+			<keyword>Mississippi</keyword>
+			<keyword>Missouri</keyword>
+			<keyword>Montana</keyword>
+			<keyword>Nebraska</keyword>
+			<keyword>Nevada</keyword>
+			<keyword>New Hampshire</keyword>
+			<keyword>New Jersey</keyword>
+			<keyword>New Mexico</keyword>
+			<keyword>New York</keyword>
+			<keyword>North Carolina</keyword>
+			<keyword>North Dakota</keyword>
+			<keyword>Ohio</keyword>
+			<keyword>Oklahoma</keyword>
+			<keyword>Oregon</keyword>
+			<keyword>Pennsylvania</keyword>
+			<keyword>Puerto Rico</keyword>
+			<keyword>Rhode Island</keyword>
+			<keyword>Saipan</keyword>
+			<keyword>South Carolina</keyword>
+			<keyword>South Dakota</keyword>
+			<keyword>Tennessee</keyword>
+			<keyword>Texas</keyword>
+			<keyword>United States</keyword>
+			<keyword>Utah</keyword>
+			<keyword>Vermont</keyword>
+			<keyword>Virgin Islands</keyword>
+			<keyword>Virginia</keyword>
+			<keyword>Washington</keyword>
+			<keyword>West Virginia</keyword>
+			<keyword>Wisconsin</keyword>
+			<keyword>Wyoming</keyword>
+		</placeKeys>
+		<themeKeys>
+			<thesaName>
+				<resTitle>ISO 19115 Topic Categories</resTitle>
+			</thesaName>
+			<keyword>environment</keyword>
+			<keyword>geoscientificInformation</keyword>
+			<keyword>inlandWaters</keyword>
+			<keyword>oceans</keyword>
+		</themeKeys>
+		<themeKeys>
+			<keyword>Wetlands</keyword>
+			<keyword>Deepwater habitats</keyword>
+			<keyword>Hydrography</keyword>
+			<keyword>Surface water</keyword>
+			<keyword>Swamps</keyword>
+			<keyword>Marshes</keyword>
+			<keyword>Bogs</keyword>
+			<keyword>Fens</keyword>
+			<keyword>Coastal waters</keyword>
+			<keyword>National Wetlands Inventory</keyword>
+			<keyword>NWI</keyword>
+			<keyword>U.S. Fish and Wildlife Service</keyword>
+			<keyword>USFWS</keyword>
+		</themeKeys>
+		<searchKeys>
+			<keyword>environment</keyword>
+			<keyword>inlandWaters</keyword>
+			<keyword>geoscientificInformation</keyword>
+			<keyword>oceans</keyword>
+			<keyword>Wetlands</keyword>
+			<keyword>Deepwater habitats</keyword>
+			<keyword>Hydrography</keyword>
+			<keyword>Surface water</keyword>
+			<keyword>Swamps</keyword>
+			<keyword>Marshes</keyword>
+			<keyword>Bogs</keyword>
+			<keyword>Fens</keyword>
+			<keyword>Coastal waters</keyword>
+			<keyword>National Wetlands Inventory</keyword>
+			<keyword>NWI</keyword>
+			<keyword>U.S. Fish and Wildlife Service</keyword>
+			<keyword>USFWS</keyword>
+			<keyword>United States</keyword>
+			<keyword>Alaska</keyword>
+			<keyword>Maine</keyword>
+			<keyword>Vermont</keyword>
+			<keyword>New Hampshire</keyword>
+			<keyword>Connecticut</keyword>
+			<keyword>Massachusetts</keyword>
+			<keyword>Delaware</keyword>
+			<keyword>Rhode Island</keyword>
+			<keyword>New York</keyword>
+			<keyword>New Jersey</keyword>
+			<keyword>Pennsylvania</keyword>
+			<keyword>West Virginia</keyword>
+			<keyword>District of Columbia</keyword>
+			<keyword>Virginia</keyword>
+			<keyword>Maryland</keyword>
+			<keyword>Ohio</keyword>
+			<keyword>Indiana</keyword>
+			<keyword>Michigan</keyword>
+			<keyword>Illinois</keyword>
+			<keyword>Wisconsin</keyword>
+			<keyword>Iowa</keyword>
+			<keyword>Missouri</keyword>
+			<keyword>Minnesota</keyword>
+			<keyword>Kansas</keyword>
+			<keyword>Nebraska</keyword>
+			<keyword>South Dakota</keyword>
+			<keyword>North Dakota</keyword>
+			<keyword>Montana</keyword>
+			<keyword>Colorado</keyword>
+			<keyword>Utah</keyword>
+			<keyword>Wyoming</keyword>
+			<keyword>Texas</keyword>
+			<keyword>Oklahoma</keyword>
+			<keyword>New Mexico</keyword>
+			<keyword>Arizona</keyword>
+			<keyword>Nevada</keyword>
+			<keyword>California</keyword>
+			<keyword>Oregon</keyword>
+			<keyword>Washington</keyword>
+			<keyword>Idaho</keyword>
+			<keyword>North Carolina</keyword>
+			<keyword>South Carolina</keyword>
+			<keyword>Georgia</keyword>
+			<keyword>Alabama</keyword>
+			<keyword>Florida</keyword>
+			<keyword>Mississippi</keyword>
+			<keyword>Louisiana</keyword>
+			<keyword>Arkansas</keyword>
+			<keyword>Kentucky</keyword>
+			<keyword>Tennessee</keyword>
+			<keyword>Hawaii</keyword>
+			<keyword>Puerto Rico</keyword>
+			<keyword>Virgin Islands</keyword>
+			<keyword>Guam</keyword>
+			<keyword>Saipan</keyword>
+		</searchKeys>
+		<resConst>
+			<Consts>
+				<useLimit>&lt;DIV STYLE="text-align:Left;"&gt;&lt;DIV&gt;&lt;DIV&gt;&lt;P&gt;&lt;SPAN&gt;None. Acknowledgement of the U.S. Fish and Wildlife Service and (or) the National Wetlands Inventory would be appreciated in products derived from these data&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;&lt;/DIV&gt;&lt;/DIV&gt;</useLimit>
+			</Consts>
+		</resConst>
+		<resConst>
+			<LegConsts>
+				<useLimit>Although these data have been processed successfully on a computer system at the U.S. Fish and Wildlife Service, no warranty expressed or implied is made by the U.S. Fish and Wildlife Service regarding the utility of the data on any other system, nor shall the act of distribution constitute any such warranty. No responsibility is assumed by the U.S. Fish and Wildlife Service in the use of these data.</useLimit>
+			</LegConsts>
+		</resConst>
+		<aggrInfo>
+			<aggrDSName>
+				<resTitle>Historic Map Reports of the United States</resTitle>
+				<resEd>Version 1.0</resEd>
+				<citRespParty>
+					<rpOrgName>U.S. Fish and Wildlife Serivce, National Wetlands Inventory</rpOrgName>
+					<role>
+						<RoleCd value="006">
+						</RoleCd>
+					</role>
+				</citRespParty>
+				<citRespParty>
+					<rpOrgName>U.S. Fish and Wildlife Service</rpOrgName>
+					<rpCntInfo>
+						<cntAddress>
+							<delPoint>Washington, D.C.  USA</delPoint>
+						</cntAddress>
+					</rpCntInfo>
+					<role>
+						<RoleCd value="010">
+						</RoleCd>
+					</role>
+				</citRespParty>
+				<date>
+					<pubDate>2009-05-01T00:00:00</pubDate>
+				</date>
+			</aggrDSName>
+			<assocType>
+				<AscTypeCd value="001">
+				</AscTypeCd>
+			</assocType>
+		</aggrInfo>
+		<spatRpType>
+			<SpatRepTypCd value="001">
+			</SpatRepTypCd>
+		</spatRpType>
+		<envirDesc>Windows 11; Esri ArcGIS Pro 3.5.6</envirDesc>
+		<dataExt>
+			<exDesc>Publication Date</exDesc>
+			<tempEle>
+				<TempExtent>
+					<exTemp>
+						<TM_Instant>
+							<tmPosition>2026-05-01T00:00:00</tmPosition>
+						</TM_Instant>
+					</exTemp>
+				</TempExtent>
+			</tempEle>
+		</dataExt>
+		<dataLang>
+			<languageCode value="eng" Sync="TRUE">
+			</languageCode>
+			<countryCode value="CAN" Sync="TRUE">
+			</countryCode>
+		</dataLang>
+		<dataExt>
+			<geoEle>
+				<GeoBndBox esriExtentType="search">
+					<exTypeCode Sync="TRUE">1</exTypeCode>
+					<westBL Sync="FALSE">-179.150000</westBL>
+					<eastBL Sync="FALSE">-64.549580</eastBL>
+					<northBL Sync="FALSE">71.996330</northBL>
+					<southBL Sync="FALSE">13.166670</southBL>
+				</GeoBndBox>
+			</geoEle>
+			<exDesc>Geographic extent</exDesc>
+		</dataExt>
+		<dataChar>
+			<CharSetCd value="004">
+			</CharSetCd>
+		</dataChar>
+		<idCredit>U.S. Fish and Wildlife Service, National Wetlands Inventory</idCredit>
+		<suppInfo>This dataset was created to be used as auxiliary information to the National Wetlands Inventory - Wetlands polygon dataset. Although this Federal Geographic Data Committee-compliant metadata file is intended to document the data set in nonproprietary form, as well as in Arc/INFO format, this metadata file may include some Arc/INFO-specific terminology.</suppInfo>
+		<tpCat>
+			<TopicCatCd value="007">
+			</TopicCatCd>
+		</tpCat>
+		<tpCat>
+			<TopicCatCd value="008">
+			</TopicCatCd>
+		</tpCat>
+		<tpCat>
+			<TopicCatCd value="012">
+			</TopicCatCd>
+		</tpCat>
+		<tpCat>
+			<TopicCatCd value="014">
+			</TopicCatCd>
+		</tpCat>
+	</dataIdInfo>
+	<mdMaint>
+		<maintFreq>
+			<MaintFreqCd value="007">
+			</MaintFreqCd>
+		</maintFreq>
+		<dateNext>2026-05-01T00:00:00</dateNext>
+	</mdMaint>
+	<mdConst>
+		<SecConsts>
+			<class>
+				<ClasscationCd value="001">
+				</ClasscationCd>
+			</class>
+			<classSys>None</classSys>
+			<handDesc>None</handDesc>
+		</SecConsts>
+	</mdConst>
+	<dqInfo>
+		<dqScope>
+			<scpLvl>
+				<ScopeCd value="005">
+				</ScopeCd>
+			</scpLvl>
+		</dqScope>
+		<dataLineage>
+			<dataSource>
+				<srcDesc>Spatial information from digital files and hard copies of documents.</srcDesc>
+				<srcMedName>
+					<MedNameCd value="018">
+					</MedNameCd>
+				</srcMedName>
+				<srcScale>
+					<rfDenom>100000</rfDenom>
+				</srcScale>
+				<srcCitatn>
+					<resTitle>Historic Wetland Map Report Footprints</resTitle>
+					<citRespParty>
+						<rpOrgName>U.S. Fish and Wildlife Service</rpOrgName>
+						<role>
+							<RoleCd value="006">
+							</RoleCd>
+						</role>
+						<rpCntInfo>
+							<cntAddress>
+								<city>Washington, D.C.</city>
+							</cntAddress>
+						</rpCntInfo>
+					</citRespParty>
+					<citRespParty>
+						<rpOrgName>U.S. Fish and Wildlife Service</rpOrgName>
+						<rpCntInfo>
+							<cntAddress addressType="both">
+								<delPoint>505 Science Drive</delPoint>
+								<city>Madison</city>
+								<adminArea>WI</adminArea>
+								<postCode>53711</postCode>
+								<country>US</country>
+							</cntAddress>
+							<cntPhone>
+								<voiceNum>608-238-9333</voiceNum>
+							</cntPhone>
+						</rpCntInfo>
+						<role>
+							<RoleCd value="010">
+							</RoleCd>
+						</role>
+					</citRespParty>
+					<datasetSeries>
+						<seriesName>National Wetlands Inventory Maps</seriesName>
+						<issId>2009</issId>
+					</datasetSeries>
+					<date>
+						<pubDate>2026-05-01T00:00:00</pubDate>
+					</date>
+				</srcCitatn>
+				<srcExt>
+					<exDesc>Various dates</exDesc>
+					<tempEle>
+						<TempExtent>
+							<exTemp>
+								<TM_Period>
+									<tmBegin>1979</tmBegin>
+									<tmEnd>2023</tmEnd>
+								</TM_Period>
+							</exTemp>
+						</TempExtent>
+					</tempEle>
+				</srcExt>
+			</dataSource>
+			<prcStep>
+				<stepDesc>The source data was checked using standard review procedures. Attributes were checked by using visual inspection. Quality of the attribute information varies with age and mapping protocols used when individual maps were prepared.</stepDesc>
+				<stepDateTm>2009-05-01T00:00:00</stepDateTm>
+				<stepSrc type="used">
+					<srcDesc>Geospatial data and geographic descriptions from project descsriptions abd metadata. </srcDesc>
+					<srcMedName>
+						<MedNameCd value="018">
+						</MedNameCd>
+					</srcMedName>
+				</stepSrc>
+			</prcStep>
+		</dataLineage>
+		<report type="DQConcConsis">
+			<measDesc>Polygon and chain-node topology are present. Every polygon has a label.</measDesc>
+		</report>
+		<report type="DQCompOm">
+			<measDesc>This data set represents the extent of Historic Map Reports.</measDesc>
+		</report>
+	</dqInfo>
+	<spatRepInfo>
+		<VectSpatRep>
+			<geometObjs Name="Wetlands_Historic_Map_Info">
+				<geoObjTyp>
+					<GeoObjTypCd value="002" Sync="TRUE">
+					</GeoObjTypCd>
+				</geoObjTyp>
+				<geoObjCnt Sync="TRUE">29</geoObjCnt>
+			</geometObjs>
+			<topLvl>
+				<TopoLevCd value="001" Sync="TRUE">
+				</TopoLevCd>
+			</topLvl>
+		</VectSpatRep>
+	</spatRepInfo>
+	<refSysInfo>
+		<RefSystem>
+			<refSysID>
+				<identCode code="0" Sync="TRUE">
+				</identCode>
+			</refSysID>
+		</RefSystem>
+	</refSysInfo>
+	<mdExtInfo>
+		<extOnRes>
+			<linkage>https://www.fws.gov/wetlands/Data/metadata.html</linkage>
+			<orName>NWI wetlands metadata links</orName>
+		</extOnRes>
+	</mdExtInfo>
+	<eainfo>
+		<detailed Name="Wetlands_Historic_Map_Info">
+			<enttyp>
+				<enttypl>CONUS_Public_Historic_Map_Info</enttypl>
+				<enttypds>U.S. Fish and Wildlife Service</enttypds>
+				<enttypt Sync="TRUE">Feature Class</enttypt>
+				<enttypc Sync="TRUE">29</enttypc>
+				<enttypd>The extent and location of historic wetland map reports generated by the U.S. Fish and Wildlife Service, cooperators, and contractors</enttypd>
+			</enttyp>
+			<attr>
+				<attrlabl>OBJECTID</attrlabl>
+				<attrdef>Internal feature number.</attrdef>
+				<attrdefs>ESRI</attrdefs>
+				<attalias Sync="TRUE">FID</attalias>
+				<attrtype Sync="TRUE">OID</attrtype>
+				<attwidth Sync="TRUE">4</attwidth>
+				<atprecis Sync="TRUE">0</atprecis>
+				<attscale Sync="TRUE">0</attscale>
+				<attrdomv>
+					<udom>Sequential unique whole numbers that are automatically generated.</udom>
+				</attrdomv>
+			</attr>
+			<attr>
+				<attrlabl>SHAPE</attrlabl>
+				<attrdef>Feature geometry.</attrdef>
+				<attrdefs>ESRI</attrdefs>
+				<attrdomv>
+					<udom>Coordinates defining the features.</udom>
+				</attrdomv>
+				<attalias Sync="TRUE">Shape</attalias>
+				<attrtype Sync="TRUE">Geometry</attrtype>
+				<attwidth Sync="TRUE">0</attwidth>
+				<atprecis Sync="TRUE">0</atprecis>
+				<attscale Sync="TRUE">0</attscale>
+			</attr>
+			<attr>
+				<attrlabl>PDF_NAME</attrlabl>
+				<attrdef>Name of the PDF file with the Historic Map Report information pertaining to each specific report footprint.</attrdef>
+				<attalias Sync="TRUE">PDF_NAME</attalias>
+				<attrtype Sync="TRUE">String</attrtype>
+				<attwidth Sync="TRUE">50</attwidth>
+				<atprecis Sync="TRUE">0</atprecis>
+				<attscale Sync="TRUE">0</attscale>
+				<attrdefs>U.S. Fish and Wildlife Service</attrdefs>
+				<attrdomv>
+					<udom>Character string of the project name.</udom>
+				</attrdomv>
+			</attr>
+			<attr>
+				<attrlabl Sync="FALSE">PDF_HYPERLINK</attrlabl>
+				<attalias Sync="FALSE">PDF_HYPERLINK</attalias>
+				<attrtype Sync="TRUE">String</attrtype>
+				<attwidth Sync="TRUE">100</attwidth>
+				<atprecis Sync="TRUE">0</atprecis>
+				<attscale Sync="TRUE">0</attscale>
+				<attrdef>The hyperlink URL to the Historic Map Report PDF file for each specific report footprint.</attrdef>
+				<attrdefs>U.S. Fish and Wildlife Service</attrdefs>
+				<attrdomv>
+					<udom>Character string of a hyperlink URL.</udom>
+				</attrdomv>
+			</attr>
+			<attr>
+				<attrlabl>SHAPE_Length</attrlabl>
+				<attrdef>Length of feature in internal units.</attrdef>
+				<attrdefs>ESRI</attrdefs>
+				<attrdomv>
+					<udom>Positive real numbers that are automatically generated.</udom>
+				</attrdomv>
+				<attalias Sync="TRUE">Shape_Length</attalias>
+				<attrtype Sync="TRUE">Double</attrtype>
+				<attwidth Sync="TRUE">8</attwidth>
+				<atprecis Sync="TRUE">0</atprecis>
+				<attscale Sync="TRUE">0</attscale>
+			</attr>
+			<attr>
+				<attrlabl>SHAPE_Area</attrlabl>
+				<attrdef>Area of feature in internal units squared.</attrdef>
+				<attrdefs>ESRI</attrdefs>
+				<attrdomv>
+					<udom>Positive real numbers that are automatically generated.</udom>
+				</attrdomv>
+				<attalias Sync="TRUE">Shape_Area</attalias>
+				<attrtype Sync="TRUE">Double</attrtype>
+				<attwidth Sync="TRUE">8</attwidth>
+				<atprecis Sync="TRUE">0</atprecis>
+				<attscale Sync="TRUE">0</attscale>
+			</attr>
+		</detailed>
+	</eainfo>
+</metadata>
