@@ -6,6 +6,7 @@
 #### LOAD PACKAGES ####
 
 library(tidyverse)
+source(here::here("02_Code", "R", "asl_style.R"))
 
 
 #### LOAD DATA ####
@@ -29,7 +30,7 @@ oikawa_to_join <- oikawa %>%
   filter(SITE_ID %in% cal_val$SITE_ID) %>%
   mutate(Date = as.Date(paste0(Year,"-01-01")) + days(DOY_disc - 1)) %>%
   select(SITE_ID, Date, TA_C, WTD_cm, PAR_umol_m2_day, Salinity_daily_ave_ppt, 
-         NO3_mg_L)
+         NO3_mg_L, Reco_gC_m2_day)
 
 comp <- cal_val %>%
   left_join(oikawa_to_join) %>%
@@ -69,19 +70,43 @@ comp %>%
   theme_asl
 
 # WTD is bafflingly bad, especially at US-Srr
-comp %>%
+p <- comp %>%
   ggplot(aes(x = WTD_cm, y = WTD_m*100))+
   geom_abline()+
   geom_point()+
   facet_wrap(~SITE_ID)+
   theme_asl
 
-comp %>%
+plotly::ggplotly(p)
+
+p <- comp %>%
+  filter(SITE_ID == "US-Srr") %>%
   ggplot(aes(x = Date))+
   geom_line(aes(y = WTD_m*100, color = "AmeriFlux")) +
   geom_line(aes(y = WTD_cm, color = "Oikawa et al. (2024)"))+
+  geom_line(aes(y = GageHeight_ft_USGS*20-550, color = "USGS"))+
   facet_wrap(~SITE_ID, scales = "free_x")+
   theme_asl
+
+p <- comp %>%
+  filter(SITE_ID == "US-Srr") %>%
+  ggplot(aes(x = Date))+
+  geom_line(aes(y = RECO_umol_m2_s, color = "Reco_gC_m2_day")) +
+  geom_line(aes(y = WTD_cm, color = "Oikawa et al. (2024)"))+
+  geom_line(aes(y = WTD_m*100, color = "AmeriFlux")) +
+  facet_wrap(~SITE_ID, scales = "free_x")+
+  theme_asl
+
+comp %>%
+  mutate(yday = yday(Date)) %>%
+  filter(SITE_ID == "US-Srr") %>%
+  ggplot(aes(x = RECO_umol_m2_s, y = WTD_m, color = yday))+
+  geom_point()+
+  geom_smooth(method = "lm")+
+  facet_wrap(~SITE_ID, scales = "free_x")+
+  theme_asl
+
+plotly::ggplotly(p)
 
 # Okay, we'll need to deal with the issues above at some point, but for now I'm
 #  moving on

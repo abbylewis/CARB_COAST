@@ -206,16 +206,19 @@ get_legend <- function(p) {
 
 final_map2 <- ggdraw() +
   draw_plot(
-    p_ca + theme(legend.position = "none") + ggtitle("Management regions"),
+    p_ca + theme(legend.position = "none") + ggtitle("Management regions") +
+      annotation_scale(location = "bl", width_hint = 0.5),
     x = 0, y = 0.25, width = 0.4, height = 0.75
   ) +
   draw_plot(
     p_wetland + theme(legend.position = "none") + ggtitle("HUC 8 watershed") +
+      annotation_scale(location = "bl", width_hint = 0.5) +
       theme(plot.background = element_rect(fill = "white")),
     x = 0.29, y = 0.25, width = 0.4, height = 0.75
   ) +
   draw_plot(
-    p_tower + theme(legend.position = "none") + ggtitle("Wetland parcels"),
+    p_tower + theme(legend.position = "none") + ggtitle("Wetland parcels") +
+      annotation_scale(location = "bl", width_hint = 0.5),
     x = 0.6, y = 0.25, width = 0.4, height = 0.75
   ) +
   draw_plot(

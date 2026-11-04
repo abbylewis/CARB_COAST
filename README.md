@@ -19,4 +19,4 @@ Abby Lewis ([abigail.sl.lewis\@gmail.com](mailto:abigail.sl.lewis@gmail.com))
     -   `Oikawa_et_al_2024` contains data from Oikawa et al. (2024; *JGR Biogeosciences*).
     -   `Wetland_parcels` contains data for wetland parcels from the National Wetlands Inventory (NWI).
 -   **01b_Compiled_data**: Data compiled and formatted by our project team. These compiled datasets are created by the scripts in **02_Code**, using the raw data in **01a_Raw_data**.
--   **02_Code**: All analysis code for this project.
+-   **02_Code**: All analysis code for this project. Code is divided between project "Tasks," including literature review (T1) and model calibration (T3). Helper functions are in **02_Code/R**.

@@ -37,6 +37,7 @@ unit_dictionary <- tibble::tribble(
   "SW_IN_F",             "SW",                  "SW_W_m2",            "af_driver",
   "WTD",                 "WTD (AmeriFlux)",     "WTD_m",              "WT",
   "Gage height (ft)",    "Gage height (USGS)",  "GageHeight_ft_USGS", "WT",
+  "WaterTemp_C",         "Water temp.",         "WaterTemp_C",        "WT",
   "COND_WATER",          "Cond. (AmeriFlux)",   "Conductivity_uS_cm", "sal",
   "Salinity (ppt)",      "Sal. (USGS)",         "Salinity_ppt_USGS",  "sal",
   "Sp. cond. (uS/cm)",   "Cond. (USGS)",        "SpCond_uS_cm_USGS",  "sal",

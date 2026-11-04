@@ -136,11 +136,23 @@ base_data_clean %>%
 base_data_clean %>%
   select(contains("COND_WATER"))
 
+#Zero values are not real, will remove in the next step
+base_data_clean %>%
+  filter(!is.na(COND_WATER_1_1_1)) %>%
+  ggplot(aes(x = TIMESTAMP_START, y = COND_WATER_1_1_1))+
+  geom_line()+
+  facet_wrap(~SITE_ID)
+
+# There are 14 columns that contain TW. We'll use TW_1_1_1, 
+#  which matches conductivity
+base_data_clean %>%
+  select(contains("TW"))
+
 
 #### COMBINED ####
 
 wl <- base_data_clean %>%
-  select(SITE_ID, TIMESTAMP_START, contains("WTD"), contains("COND_WATER")) %>%
+  select(SITE_ID, TIMESTAMP_START, contains("WTD"), contains("COND_WATER"), TW_1_1_1) %>%
   mutate(Date = as.Date(TIMESTAMP_START)) %>%
   filter(!is.na(Date)) %>%
   group_by(SITE_ID, Date) %>%
@@ -153,15 +165,24 @@ wl <- base_data_clean %>%
          WTD = ifelse(is.na(WTD), WTD_PI_F_2_1_1, WTD),
          COND_WATER_1_1_1 = ifelse(COND_WATER_1_1_1 == 0, NA, COND_WATER_1_1_1),
          COND_WATER_1_1_2 = ifelse(COND_WATER_1_1_2 == 0, NA, COND_WATER_1_1_2),
-         COND_WATER = mean(c(COND_WATER_1_1_1, COND_WATER_1_1_2), na.rm = T)) %>%
-  select(SITE_ID, Date, WTD, COND_WATER)
+         COND_WATER = mean(c(COND_WATER_1_1_1, COND_WATER_1_1_2), na.rm = T),
+         WaterTemp_C = TW_1_1_1,
+         ) %>%
+  select(SITE_ID, Date, WTD, COND_WATER, WaterTemp_C)
+
+wl %>%
+  filter(!is.na(WaterTemp_C)) %>%
+  ggplot(aes(x = Date, y= WaterTemp_C))+
+  geom_line()+
+  facet_wrap(~SITE_ID)
 
 comb_data <- flux_data_FN_CH4_clean %>%
   full_join(flux_data_clean) %>%
   full_join(base_data_export) %>%
   left_join(wl) %>%
   select(SITE_ID, Date, NEE_VUT_MEAN, GPP_DT_VUT_MEAN, RECO_DT_VUT_MEAN,
-         FCH4, FCH4_F, TA_F, SW_IN_F, WTD, VPD_F, LE_F_MDS, P_F, WS_F, PA_F, COND_WATER) %>%
+         FCH4, FCH4_F, TA_F, SW_IN_F, WTD, VPD_F, LE_F_MDS, P_F, WS_F, PA_F, 
+         COND_WATER, WaterTemp_C) %>%
   mutate(across(where(is.numeric), ~ na_if(.x, NaN)))
 
 write_csv(comb_data, here::here("01b_Compiled_data", "Combined_flux_data.csv"))
@@ -190,7 +211,7 @@ write_csv(sum_stats, here::here("01b_Compiled_data", "Summary_stats.csv"))
 
 #### METADATA ####
 
-files_meta <- list.files(here::here("01a_Raw_data", "BASE"),
+files_meta <- list.files(here::here("01a_Raw_data", "AmeriFlux", "BASE"),
                          recursive = T, pattern = ".xlsx",
                          full.names = T)
 
