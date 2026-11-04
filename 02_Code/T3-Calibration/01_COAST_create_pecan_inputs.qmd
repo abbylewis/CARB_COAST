@@ -1,0 +1,151 @@
+---
+title: "Create PEcAn Inputs"
+format: html
+editor: visual
+---
+
+# Introduction
+
+Welcome to this PEcAn workflow notebook! This notebook will guide you through running the PEPRMT model at California sites using PEcAn's programmatic interface.
+
+## What Is PEcAn?
+
+PEcAn (Predictive Ecosystem Analyzer) is a scientific workflow system designed to make ecosystem modeling more transparent, repeatable, and accessible. It helps researchers:
+
+-   Run ecosystem models with standardized inputs and outputs
+-   Perform uncertainty analysis on model parameters
+-   Compare model predictions with observations
+-   Share and reproduce scientific workflows
+
+## What This Notebook Does
+
+This notebook demonstrates how to:
+
+1.  Set up and configure site_info.csv
+2.  Create model input files
+
+### The Scenario Being Modeled:
+
+We are modeling greenhouse gas dynamics (gross primary productivity, ecosystem respiration, and methane emissions) at five sites. The model configuration uses the PEPRMT-Tidal process-based ecosystem model (Oikawa et al. 2024).
+
+The simulation is run for the duration of data at each site, which ranges from 2011 to 2021.
+
+This scenario is designed to be a minimal, reproducible example to demonstrate how to run PEPRMT within the PEcAn workflow. In later steps, this same framework can be extended to include more ensemble members, longer time periods, or alternative meteorological inputs (e.g., see `02_input_demo.qmd` and `03_event_demo.qmd`).
+
+## How to Use This Notebook
+
+1.  Each section is marked with a heading
+2.  Code chunks are provided with explanations
+3.  You can run the code chunks sequentially
+4.  Once you have successfully run the demo, you can modify parameters to configure new runs and analyses
+5.  By default, the demo runs within `COAST/02_Code/T3-Calibration/`.
+
+## Load packages
+
+```{r packages, eval = FALSE}
+
+library(tidyverse)
+
+```
+
+## Set up site info
+
+```{r site_info}
+
+# Load and format AmeriFlux metadata
+coast_sites <- read_csv(
+  here::here("01b_Compiled_data", "Ameriflux_metadata.csv")
+) %>%
+  rename(id = SITE_ID,
+         name = SITE_NAME,
+         lat = LOCATION_LAT,
+         lon = LOCATION_LONG,
+         met.start = date_start,
+         met.end = date_end) %>%
+  mutate(site.pft = "default") %>%
+  select(id, name, lat, lon, site.pft, met.start, met.end) %>%
+  filter(!is.na(met.start))
+
+# We currently only have met loaded through the end of 2024
+coast_sites_historical <- coast_sites %>%
+  mutate(met.end = if_else(met.end > as.Date("2024-12-31"),
+                           as.Date("2024-12-31"),
+                           met.end))
+
+# Export
+write.csv(coast_sites_historical, 
+          here::here("02_Code", "T3-Calibration", "data",
+                     "site_info_coast.csv"),
+          row.names = F)
+```
+
+## Load input data
+
+```{r}
+## Data need to be prepared for model
+
+site_files_in <- here::here("01b_Compiled_data","calibration_validation_PEPRMT_filled.csv")
+site_files_out <- here::here("02_Code", "T3-Calibration", "data", 
+                            "site-data-formatted")
+desired_colnames <- colnames(PEPRMT::example_data)
+
+## Load
+original_data <- readr::read_csv(site_files_in) 
+
+formatted_data <- original_data %>%
+  rename(site = SITE_ID,
+         TA_C = AirTemp_C) %>%
+  mutate(Year = year(Date),
+         DOY_disc = yday(Date),
+         PAR_umol_m2_day = SW_W_m2 * 2.114,
+         Reco_gC_m2_day = RECO_umol_m2_s * 12.011 / 1000 / 1000,
+         GPP_gC_m2_day = GPP_umol_m2_s   * 12.011 / 1000 / 1000,
+         CH4_gC_m2_day = CH4_nmol_m2_s   * 12.011 / 1000 / 1000 / 1000,
+         CO2_gC_m2_day = NEE_umol_m2_s   * 12.011 / 1000 / 1000,
+         SOM_MEM_gC_m3 = NA,
+         NO3_mg_L = Nitrate_mg_L_USGS,
+         Salinity_daily_ave_ppt = NA,
+         Wetland_age_years = NA,
+         LUE = NA,
+         FPAR = NA,
+         EVI = NA, 
+         LAI = NA,
+         WTD_cm = NA) %>%
+  group_by(site) %>%
+  mutate(DOY = as.numeric(difftime(Date, min(Date), units = "days"))) %>%
+  select(all_of(desired_colnames))
+
+#### EXPORT ONE FILE PER SITE ####
+
+dir.create(site_files_out, recursive = TRUE, showWarnings = FALSE)
+
+formatted_data %>%
+  ungroup() %>%
+  group_split(site) %>%
+  purrr::walk(function(site_data) {
+    site_name <- unique(site_data$site)
+
+    readr::write_csv(
+      site_data,
+      here::here(site_files_out, paste0(site_name, "_formatted.csv"))
+    )
+  })
+
+```
+
+Salinity
+
+```{r}
+modeled_salinity <- original_data %>%
+  mutate(Salinity_ppt_modeled_USGS = 
+           gsw::gsw_SP_from_C(SpCond_uS_cm_USGS/1000, 25, 0),
+         Salinity_ppt_modeled_AF = 
+           gsw::gsw_SP_from_C(Conductivity_uS_cm/1000, 25, 0))
+
+modeled_salinity %>%
+  ggplot(aes(x = Date))+
+  geom_line(aes(y = Salinity_ppt_USGS))+
+  geom_line(aes(y = Salinity_ppt_modeled), color = "red")+
+  facet_wrap(~SITE_ID)
+```
+
