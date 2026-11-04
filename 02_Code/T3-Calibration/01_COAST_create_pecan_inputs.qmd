@@ -48,38 +48,7 @@ library(tidyverse)
 
 ```
 
-## Set up site info
-
-```{r site_info}
-
-# Load and format AmeriFlux metadata
-coast_sites <- read_csv(
-  here::here("01b_Compiled_data", "Ameriflux_metadata.csv")
-) %>%
-  rename(id = SITE_ID,
-         name = SITE_NAME,
-         lat = LOCATION_LAT,
-         lon = LOCATION_LONG,
-         met.start = date_start,
-         met.end = date_end) %>%
-  mutate(site.pft = "default") %>%
-  select(id, name, lat, lon, site.pft, met.start, met.end) %>%
-  filter(!is.na(met.start))
-
-# We currently only have met loaded through the end of 2024
-coast_sites_historical <- coast_sites %>%
-  mutate(met.end = if_else(met.end > as.Date("2024-12-31"),
-                           as.Date("2024-12-31"),
-                           met.end))
-
-# Export
-write.csv(coast_sites_historical, 
-          here::here("02_Code", "T3-Calibration", "data",
-                     "site_info_coast.csv"),
-          row.names = F)
-```
-
-## Load input data
+Load data
 
 ```{r}
 ## Data need to be prepared for model
@@ -91,8 +60,114 @@ desired_colnames <- colnames(PEPRMT::example_data)
 
 ## Load
 original_data <- readr::read_csv(site_files_in) 
+unique(original_data$SITE_ID)
 
+metadata <- read_csv(
+  here::here("01b_Compiled_data", "Ameriflux_metadata.csv")
+)
+```
+
+
+Salinity
+
+```{r}
+modeled_salinity <- original_data %>%
+  mutate(Salinity_ppt_modeled_USGS = 
+           gsw::gsw_SP_from_C(SpCond_uS_cm_USGS/1000, 25, 0),
+         Salinity_ppt_modeled_AF = 
+           gsw::gsw_SP_from_C(Conductivity_uS_cm/1000, WaterTemp_C, 0))
+
+modeled_salinity %>%
+  ggplot(aes(x = Date))+
+  geom_line(aes(y = Salinity_ppt_modeled_USGS), color = "red")+
+  geom_line(aes(y = Salinity_ppt_USGS))+
+  facet_wrap(~SITE_ID)
+
+modeled_salinity %>%
+  ggplot(aes(x = Date))+
+  geom_line(aes(y = Salinity_ppt_modeled_AF), color = "red")+
+  geom_line(aes(y = Salinity_ppt_USGS))+
+  facet_wrap(~SITE_ID)
+
+modeled_salinity %>%
+  ggplot(aes(x = Date))+
+  geom_line(aes(y = Salinity_ppt_modeled_AF), color = "red")+
+  geom_line(aes(y = Salinity_ppt_modeled_USGS))+
+  facet_wrap(~SITE_ID)
+
+salinity_to_join <- modeled_salinity %>%
+  group_by(SITE_ID) %>%
+  arrange(Date) %>%
+  mutate(Salinity_ppt_filled = 
+           if_else(!is.na(Salinity_ppt_modeled_AF),
+                   Salinity_ppt_modeled_AF,
+                   if_else(!is.na(Salinity_ppt_USGS),
+                           Salinity_ppt_USGS,
+                           if_else(!is.na(Salinity_ppt_modeled_USGS),
+                                   Salinity_ppt_modeled_USGS,
+                                   NA))),
+         Salinity_ppt_filled = zoo::na.approx(Salinity_ppt_filled, 
+                                              rule = 2, 
+                                              na.rm = F))
+
+salinity_to_join %>%
+  ggplot(aes(x = Date, y = Salinity_ppt_filled)) +
+  geom_line() +
+  facet_wrap(~SITE_ID)
+
+salinity_to_join %>%
+  group_by(SITE_ID, Date) %>%
+  mutate(n = n()) %>%
+  filter(n > 1)
+```
+
+WTD
+
+```{r}
+original_data %>%
+  ggplot(aes(x = Date))+
+  geom_line(aes(y = WTD_m), color = "red")+
+  geom_line(aes(y = GageHeight_ft_USGS))+
+  facet_wrap(~SITE_ID)
+
+wtd_to_join <- original_data %>%
+  group_by(SITE_ID) %>%
+  arrange(Date) %>%
+  mutate(WTD_m_filled = zoo::na.approx(WTD_m, rule = 2, na.rm = F))
+
+wtd_to_join %>%
+  ggplot(aes(x = Date, y = WTD_m_filled)) +
+  geom_line() +
+  facet_wrap(~SITE_ID)
+```
+
+NO3
+
+```{r}
+no3_to_join <- original_data %>%
+  group_by(SITE_ID) %>%
+  arrange(Date) %>%
+  mutate(Nitrate_mgL_filled = zoo::na.approx(Nitrate_mg_L_USGS, rule = 2, na.rm = F))
+
+no3_to_join %>%
+  ggplot(aes(x = Date, y = Nitrate_mgL_filled)) +
+  geom_line() +
+  facet_wrap(~SITE_ID)
+```
+
+## Load input data
+
+```{r}
 formatted_data <- original_data %>%
+  left_join(salinity_to_join %>% select(SITE_ID, Date, Salinity_ppt_filled)) %>%
+  left_join(no3_to_join %>% select(SITE_ID, Date, Nitrate_mgL_filled)) %>%
+  left_join(wtd_to_join %>% select(SITE_ID, Date, WTD_m_filled)) %>%
+  left_join(metadata %>% 
+              select(SITE_ID, Construction_year) %>%
+              mutate(Construction_year = if_else(
+                is.na(Construction_year),
+                0,
+                Construction_year))) %>%
   rename(site = SITE_ID,
          TA_C = AirTemp_C) %>%
   mutate(Year = year(Date),
@@ -103,14 +178,14 @@ formatted_data <- original_data %>%
          CH4_gC_m2_day = CH4_nmol_m2_s   * 12.011 / 1000 / 1000 / 1000,
          CO2_gC_m2_day = NEE_umol_m2_s   * 12.011 / 1000 / 1000,
          SOM_MEM_gC_m3 = NA,
-         NO3_mg_L = Nitrate_mg_L_USGS,
-         Salinity_daily_ave_ppt = NA,
-         Wetland_age_years = NA,
+         NO3_mg_L = Nitrate_mgL_filled,
+         Salinity_daily_ave_ppt = Salinity_ppt_filled,
+         Wetland_age_years = year(Date)-Construction_year,
          LUE = NA,
          FPAR = NA,
          EVI = NA, 
          LAI = NA,
-         WTD_cm = NA) %>%
+         WTD_cm = WTD_m_filled * 100) %>%
   group_by(site) %>%
   mutate(DOY = as.numeric(difftime(Date, min(Date), units = "days"))) %>%
   select(all_of(desired_colnames))
@@ -133,19 +208,33 @@ formatted_data %>%
 
 ```
 
-Salinity
 
-```{r}
-modeled_salinity <- original_data %>%
-  mutate(Salinity_ppt_modeled_USGS = 
-           gsw::gsw_SP_from_C(SpCond_uS_cm_USGS/1000, 25, 0),
-         Salinity_ppt_modeled_AF = 
-           gsw::gsw_SP_from_C(Conductivity_uS_cm/1000, 25, 0))
+## Set up site info
 
-modeled_salinity %>%
-  ggplot(aes(x = Date))+
-  geom_line(aes(y = Salinity_ppt_USGS))+
-  geom_line(aes(y = Salinity_ppt_modeled), color = "red")+
-  facet_wrap(~SITE_ID)
+```{r site_info}
+
+# Load and format AmeriFlux metadata
+coast_sites <- metadata %>%
+  rename(id = SITE_ID,
+         name = SITE_NAME,
+         lat = LOCATION_LAT,
+         lon = LOCATION_LONG,
+         met.start = date_start,
+         met.end = date_end) %>%
+  mutate(site.pft = "default") %>%
+  select(id, name, lat, lon, site.pft, met.start, met.end) %>%
+  filter(!is.na(met.start),
+         id %in% unique(formatted_data$site))
+
+# We currently only have met loaded through the end of 2024
+coast_sites_historical <- coast_sites %>%
+  mutate(met.end = if_else(met.end > as.Date("2024-12-31"),
+                           as.Date("2024-12-31"),
+                           met.end))
+
+# Export
+write.csv(coast_sites_historical, 
+          here::here("02_Code", "T3-Calibration", "data",
+                     "site_info_coast.csv"),
+          row.names = F)
 ```
-

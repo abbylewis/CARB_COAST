@@ -30,7 +30,7 @@ oikawa_to_join <- oikawa %>%
   filter(SITE_ID %in% cal_val$SITE_ID) %>%
   mutate(Date = as.Date(paste0(Year,"-01-01")) + days(DOY_disc - 1)) %>%
   select(SITE_ID, Date, TA_C, WTD_cm, PAR_umol_m2_day, Salinity_daily_ave_ppt, 
-         NO3_mg_L, Reco_gC_m2_day)
+         NO3_mg_L, Reco_gC_m2_day, EVI)
 
 comp <- cal_val %>%
   left_join(oikawa_to_join) %>%
@@ -127,7 +127,7 @@ oikawa_gage <- oikawa_to_join %>%
   mutate(WTD_m_Oikawa = WTD_cm / 100,
          Salinity_Oikawa = Salinity_daily_ave_ppt,
          Nitrate_Oikawa = NO3_mg_L) %>%
-  select(USGS_CODE, Date, WTD_m_Oikawa, Salinity_Oikawa, Nitrate_Oikawa)
+  select(USGS_CODE, Date, WTD_m_Oikawa, Salinity_Oikawa, Nitrate_Oikawa, EVI)
 
 
 #### FILL GAPS ####
@@ -148,7 +148,7 @@ write_csv(cal_val_filled,
 
 # Identify variables that were filled from Oikawa
 oikawa_presence <- cal_val_filled %>%
-  select(SITE_ID, Date, Salinity_ppt_USGS, Nitrate_mg_L_USGS, WTD_m) %>%
+  select(SITE_ID, Date, Salinity_ppt_USGS, Nitrate_mg_L_USGS, WTD_m, EVI) %>%
   pivot_longer(-c(SITE_ID, Date),
                names_to = "Variable",
                values_to = "value") %>%

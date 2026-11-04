@@ -1,16 +1,20 @@
-SITE_ID,SITE_NAME,LAT_MANUAL,LON_MANUAL,USGS_CODE,USGS_CODE_BACKUP
-US-Dmg,Dutch Slough Marsh Gilbert Tract,38.0015,-121.6691,11313433,11337190
-US-EDN,Eden Landing Ecological Reserve,37.6156,-122.114,11180770,
-US-EKH,Elkhorn Slough Hester Marsh,36.8094,-121.7523,11159500,
-US-EKN,Elkhorn Slough North Marsh,36.8357,-121.7328,11159500,
-US-EKP,Elkhorn Slough Porter Marsh,36.8558,-121.7488,11159500,
-US-EKY,Elkhorn Slough Yampah Marsh,36.8105,-121.7487,11159500,
-US-Hsm,Hill Slough Marsh,38.2368,-122.0212,381142122015801,
-US-MCP,"Moro Cojo Slough, PG&E Treatment Wetland",36.783,-121.769,11159500,
-US-Myb,Mayberry Wetland,38.0499,-121.765,11337190,
-US-Srr,Suisun marsh - Rush Ranch,38.2006,-122.0264,381142122015801,
-US-Tw1,Twitchell Wetland West Pond,38.1074,-121.6469,11337080,11337190
-US-Tw4,Twitchell East End Wetland,38.1027,-121.6413,11337080,11337190
-US-Tw5,East Pond Wetland,38.1072,-121.6426,11337080,11337190
-US-SBR,Seal Beach National Wildlife Refuge,33.734,-118.0672,11048600,
-US-LCW,Los Cerritos Wetland,33.7522,-118.0971,11048600,
+SITE_ID,SITE_NAME,LAT_MANUAL,LON_MANUAL,USGS_CODE,USGS_CODE_BACKUP,Construction_year
+US-Dmg,Dutch Slough Marsh Gilbert Tract,38.0015,-121.6691,11313433,11337190,2021
+US-EDN,Eden Landing Ecological Reserve,37.6156,-122.114,11180770,,2008
+US-EKH,Elkhorn Slough Hester Marsh,36.8094,-121.7523,11159500,,2018
+US-EKN,Elkhorn Slough North Marsh,36.8357,-121.7328,11159500,,
+US-EKP,Elkhorn Slough Porter Marsh,36.8558,-121.7488,11159500,,
+US-EKY,Elkhorn Slough Yampah Marsh,36.8105,-121.7487,11159500,,0
+US-Hsm,Hill Slough Marsh,38.2368,-122.0212,3.81142E+14,,2021
+US-MCP,"Moro Cojo Slough, PG&E Treatment Wetland",36.783,-121.769,11159500,,2016
+US-Myb,Mayberry Wetland,38.0499,-121.765,11337190,,2010
+US-Srr,Suisun marsh - Rush Ranch,38.2006,-122.0264,3.81142E+14,,
+US-Tw1,Twitchell Wetland West Pond,38.1074,-121.6469,11337080,11337190,1997
+US-Tw4,Twitchell East End Wetland,38.1027,-121.6413,11337080,11337190,2014
+US-Tw5,East Pond Wetland,38.1072,-121.6426,11337080,11337190,1997
+US-SBR,Seal Beach National Wildlife Refuge,33.734,-118.0672,11048600,,
+US-LCW,Los Cerritos Wetland,33.7522,-118.0971,11048600,,
+US-Nrs,US-Nrs: Nisqually restoring,47.0936,-122.7079,12091500,,2009
+US-Nrf,US-Nrf: Nisqually reference,47.0935,-122.6927,12091500,,0
+US-SJ1,San Joaquin (Freshwater Marsh Tower 1),33.6623,-117.8514,11048600,,0
+US-SJ2,San Joaquin (Freshwater Marsh Tower 2),33.6596,-117.855,11048600,,0
