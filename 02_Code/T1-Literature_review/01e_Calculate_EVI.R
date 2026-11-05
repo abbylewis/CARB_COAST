@@ -89,7 +89,6 @@ data %>%
 #### GET HLS EVI FOR ALL SITES ####
 
 site_ids <- unique(site_wetlands$SITE_ID)
-site_ids <- site_ids[2:length(site_ids)]
 
 hls_evi <- map_dfr(site_ids, function(site) {
   
@@ -144,4 +143,5 @@ write_csv(
 
 hls_evi %>%
   ggplot(aes(x = Date, y = evi)) +
-  geom_point()
+  geom_point()+
+  facet_wrap(~SITE_ID)
