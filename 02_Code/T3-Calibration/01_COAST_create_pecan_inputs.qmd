@@ -65,8 +65,9 @@ unique(original_data$SITE_ID)
 metadata <- read_csv(
   here::here("01b_Compiled_data", "Ameriflux_metadata.csv")
 )
-```
 
+unique(original_data$SITE_ID[!is.na(original_data$EVI)])
+```
 
 Salinity
 
@@ -177,18 +178,22 @@ formatted_data <- original_data %>%
          GPP_gC_m2_day = GPP_umol_m2_s   * 12.011 / 1000 / 1000,
          CH4_gC_m2_day = CH4_nmol_m2_s   * 12.011 / 1000 / 1000 / 1000,
          CO2_gC_m2_day = NEE_umol_m2_s   * 12.011 / 1000 / 1000,
-         SOM_MEM_gC_m3 = NA,
+         SOM_MEM_gC_m3 = 500, #PLACEHOLDER
          NO3_mg_L = Nitrate_mgL_filled,
          Salinity_daily_ave_ppt = Salinity_ppt_filled,
          Wetland_age_years = year(Date)-Construction_year,
-         LUE = NA,
-         FPAR = NA,
-         EVI = NA, 
+         LUE = 0.006, #PLACEHOLDER
+         FPAR = 1,
          LAI = NA,
          WTD_cm = WTD_m_filled * 100) %>%
   group_by(site) %>%
   mutate(DOY = as.numeric(difftime(Date, min(Date), units = "days"))) %>%
-  select(all_of(desired_colnames))
+  select(all_of(desired_colnames)) %>%
+  filter(
+    if_all(
+      all_of(c("TA_C", "WTD_cm", "EVI", "PAR_umol_m2_day",
+               "Salinity_daily_ave_ppt", "NO3_mg_L")),
+      ~ !is.na(.x)))
 
 #### EXPORT ONE FILE PER SITE ####
 
@@ -207,7 +212,6 @@ formatted_data %>%
   })
 
 ```
-
 
 ## Set up site info
 

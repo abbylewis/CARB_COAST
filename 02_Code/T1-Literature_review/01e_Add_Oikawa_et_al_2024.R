@@ -126,8 +126,9 @@ oikawa_gage <- oikawa_to_join %>%
   inner_join(gage_lookup, by = "SITE_ID") %>%
   mutate(WTD_m_Oikawa = WTD_cm / 100,
          Salinity_Oikawa = Salinity_daily_ave_ppt,
-         Nitrate_Oikawa = NO3_mg_L) %>%
-  select(USGS_CODE, Date, WTD_m_Oikawa, Salinity_Oikawa, Nitrate_Oikawa, EVI)
+         Nitrate_Oikawa = NO3_mg_L,
+         EVI_Oikawa = EVI) %>%
+  select(USGS_CODE, Date, WTD_m_Oikawa, Salinity_Oikawa, Nitrate_Oikawa, EVI_Oikawa)
 
 
 #### FILL GAPS ####
@@ -137,8 +138,9 @@ cal_val_filled <- cal_val %>%
   left_join(oikawa_gage, by = c("USGS_CODE", "Date")) %>%
   mutate(Salinity_ppt_USGS = coalesce(Salinity_ppt_USGS, Salinity_Oikawa),
          Nitrate_mg_L_USGS = coalesce(Nitrate_mg_L_USGS, Nitrate_Oikawa),
+         EVI = coalesce(EVI, EVI_Oikawa),
          WTD_m = coalesce(WTD_m, WTD_m_Oikawa)) %>%
-  select(-USGS_CODE, -WTD_m_Oikawa, -Salinity_Oikawa, -Nitrate_Oikawa)
+  select(-USGS_CODE, -WTD_m_Oikawa, -Salinity_Oikawa, -Nitrate_Oikawa, -EVI_Oikawa)
 
 write_csv(cal_val_filled,
           here::here("01b_Compiled_data", "calibration_validation_PEPRMT_filled.csv"))

@@ -12,6 +12,7 @@ library(tidyverse)
 
 flux <- read_csv(here::here("01b_Compiled_data", "Combined_flux_data.csv"))
 usgs_data <- read_csv(here::here("01b_Compiled_Data", "combined_daily_USGS_data.csv"))
+evi <- read_csv(here::here("01b_Compiled_Data", "EVI_timeseries.csv"))
 metadata <- read_csv(here::here("01b_Compiled_data", "Ameriflux_metadata.csv"),
                      col_types = "c") %>%
   pivot_longer(c(USGS_CODE, USGS_CODE_BACKUP),
@@ -42,8 +43,22 @@ unit_dictionary <- tibble::tribble(
   "Salinity (ppt)",      "Sal. (USGS)",         "Salinity_ppt_USGS",  "sal",
   "Sp. cond. (uS/cm)",   "Cond. (USGS)",        "SpCond_uS_cm_USGS",  "sal",
   "Specific conductance (uS/cm)","Cond. (USGS)","SpCond_uS_cm_USGS",  "sal",
-  "Nitrate (mg/L)",      "Nitrate (USGS)",      "Nitrate_mg_L_USGS",  "no3"
+  "Nitrate (mg/L)",      "Nitrate (USGS)",      "Nitrate_mg_L_USGS",  "no3",
+  "EVI",                 "EVI",                 "EVI",                "evi"
 )
+
+
+#### FORMAT EVI ####
+
+evi_formatted <- evi %>%
+  rename(value_continuous = EVI_predicted,
+         value_discrete = EVI_observed) %>%
+  mutate(Variable = "EVI") %>%
+  select(SITE_ID, Date, Variable, value_discrete, value_continuous) %>%
+  mutate(Variable = factor(Variable,
+                           levels = rev(unit_dictionary$Variable),
+                           labels = rev(unit_dictionary$label_df))) %>%
+  filter(!is.na(Variable))
 
 
 #### FORMAT USGS DATA ####
@@ -59,7 +74,7 @@ usgs_long <- usgs_data %>%
   filter(!is.na(Variable))
 
 
-#### COMBINE FLUX + USGS DATA ####
+#### COMBINE FLUX + USGS + EVI DATA ####
 
 all_data <- flux %>%
   pivot_longer(-c(SITE_ID, Date), values_to = "value_continuous", names_to = "Variable") %>%
@@ -67,7 +82,8 @@ all_data <- flux %>%
                            levels = rev(unit_dictionary$Variable),
                            labels = rev(unit_dictionary$label_df))) %>%
   filter(!is.na(Variable)) %>%
-  bind_rows(usgs_long)
+  bind_rows(usgs_long) %>%
+  bind_rows(evi_formatted)
 
 
 #### CREATE COMPLETE SITE × DATE × VARIABLE GRID ####
