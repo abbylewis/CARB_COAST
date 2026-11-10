@@ -12,6 +12,10 @@ library(sf)
 source(here::here("02_Code", "R", "get_EVI_HLS.R"))
 source(here::here("02_Code", "R", "FitDoubleLogBeck.R"))
 
+# Output directory
+output_dir <- here::here("01b_Compiled_data","HLS_EVI")
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+
 #### LOAD DATA ####
 
 # AmeriFlux sites
@@ -87,18 +91,6 @@ data %>%
   filter(!SITE_ID %in% site_wetlands$SITE_ID)
 
 #### GET HLS EVI FOR ALL SITES ####
-
-# Output directory
-output_dir <- here::here(
-  "01b_Compiled_data",
-  "HLS_EVI"
-)
-
-dir.create(
-  output_dir,
-  recursive = TRUE,
-  showWarnings = FALSE
-)
 
 # Get unique site IDs
 site_ids <- unique(site_wetlands$SITE_ID)
@@ -253,9 +245,43 @@ for (site in site_ids) {
   }
 }
 
-#### SAVE PROCESSING LOG ####
+hls_evi <- list.files(
+  output_dir,
+  pattern = "^HLS_EVI_.*\\.csv$",
+  full.names = TRUE
+) %>%
+  map_dfr(read_csv) %>%
+  mutate(id = paste(SITE_ID, year, sep = "_"))
 
-write_csv(
-  processing_log,
-  file.path(output_dir, "processing_log.csv")
-)
+curve_params <- hls_evi %>%
+  distinct(id) %>%
+  pull(id) %>%
+  map_dfr(~ calc_curve(.x, hls_evi, method = "Beck"))
+
+pred_df_beck <- data.frame(doy = rep(1:365)) |>
+  cross_join(hls_evi %>%
+               distinct(id) %>%
+               select(id)) %>%
+  dplyr::full_join(curve_params |>
+                      tidyr::pivot_wider(names_from = param_name,
+                                         values_from = c(param_value, stdError))) |>
+  dplyr::mutate(pred = param_value_mn + (param_value_mx - param_value_mn) *
+                  (1/(1 + exp(-param_value_rsp * (doy - param_value_sos))) +
+                     1/(1 + exp(param_value_rau * (doy - param_value_eos))))) |>
+  dplyr::left_join(hls_evi |> dplyr::rename(doy = img_doy)) |>
+  dplyr::mutate(method = "Beck",
+                Date = as.Date(paste0(str_extract(id, "[0-9]+"),"-01-01"))+ 
+                  lubridate::days(doy-1),
+                SITE_ID = sub("_[0-9]+", "", id)) |>
+  rename(EVI_predicted = pred,
+         EVI_observed = evi) |>
+  select(SITE_ID, Date, EVI_predicted, EVI_observed)
+
+write.csv(pred_df_beck,
+          here::here("01b_Compiled_data", "EVI_timeseries.csv"))
+
+pred_df_beck %>%
+  ggplot(aes(x = yday(Date), color = as.factor(year(Date))))+
+  geom_line(aes(y = EVI_predicted))+
+  geom_point(aes(y = EVI_observed))+
+  facet_wrap(~SITE_ID, scales = "free_x")
