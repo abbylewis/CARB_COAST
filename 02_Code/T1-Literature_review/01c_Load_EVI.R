@@ -270,7 +270,7 @@ pred_df_beck <- data.frame(doy = rep(1:365)) |>
                      1/(1 + exp(param_value_rau * (doy - param_value_eos))))) |>
   dplyr::left_join(hls_evi |> dplyr::rename(doy = img_doy)) |>
   dplyr::mutate(method = "Beck",
-                Date = as.Date(paste0(str_extract(id, "[0-9]+"),"-01-01"))+ 
+                Date = as.Date(paste0(sub("_","",str_extract(id, "_[0-9]+")),"-01-01"))+ 
                   lubridate::days(doy-1),
                 SITE_ID = sub("_[0-9]+", "", id)) |>
   rename(EVI_predicted = pred,

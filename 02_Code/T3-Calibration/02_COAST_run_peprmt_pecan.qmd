@@ -237,6 +237,26 @@ for(i in 1:nrow(site_info)){
 }
 ```
 
+## Other inputs
+
+PEPRMT requires a variety of inputs that we are currently supplying manually (specifically, depth, salinity, nitrate, wetland age, soil organic matter, and light use efficiency). These input data are stored in `raw-data/site-data-formatted`, so all we need to do is copy then over to the `data` folder, which is used in our demo run.
+
+```{r load-other-inputs}
+# Set up folder
+unlink(here::here("02_Code","T3-Calibration","data","PEPRMT_specific_inputs"), 
+       recursive = TRUE)
+dir.create(here::here("02_Code","T3-Calibration","data","PEPRMT_specific_inputs"))
+
+# Fill in processed files
+for(i in 1:nrow(site_info)){
+  in.path <- here::here("02_Code","T3-Calibration","data","site-data-formatted",
+                        paste0(site_info$id[i], "_formatted.csv"))
+  outfolder <- here::here("02_Code","T3-Calibration","data", "PEPRMT_specific_inputs",
+                        paste0(site_info$id[i], "_formatted.csv"))
+  file.copy(from = in.path, to = outfolder, overwrite = TRUE)
+}
+```
+
 # Parameters
 
 ## Background: PEcAn's PFT concept
@@ -293,8 +313,6 @@ save(
 
 Let's run this!
 
-The code below is largely copied from `01_run_pecan_peprmt.qmd`, so this should look familiar. If any of this is confusing, that workbook is a good resource for more documentation.
-
 ```{r run-marginal}
 # Set parameters to default_marginal within the settings
 settings$pfts[purrr::map_lgl(settings$pfts, \(x)x$name == "default")]$pft$posterior.files <-
@@ -323,6 +341,7 @@ model_output_marginal <- purrr::map2_dfr(
   },
   .id = "run_id"
 )
+
 ```
 
 Summarize and visualize outputs

@@ -42,7 +42,7 @@ This scenario is designed to be a minimal, reproducible example to demonstrate h
 
 ## Load packages
 
-```{r packages, eval = FALSE}
+```{r packages}
 
 library(tidyverse)
 
@@ -67,12 +67,22 @@ metadata <- read_csv(
 )
 
 unique(original_data$SITE_ID[!is.na(original_data$EVI)])
+
+date_grid <- metadata %>%
+  filter(!is.na(date_start)) %>%
+  select(SITE_ID, date_start, date_end) %>%
+  mutate(Date = purrr::map2(
+    date_start, date_end,
+    ~ seq(as.Date(.x), as.Date(.y), by = "day")
+  )) %>%
+  tidyr::unnest(Date)
 ```
 
 Salinity
 
 ```{r}
 modeled_salinity <- original_data %>%
+  right_join(date_grid) %>%
   mutate(Salinity_ppt_modeled_USGS = 
            gsw::gsw_SP_from_C(SpCond_uS_cm_USGS/1000, 25, 0),
          Salinity_ppt_modeled_AF = 
@@ -107,12 +117,12 @@ salinity_to_join <- modeled_salinity %>%
                            if_else(!is.na(Salinity_ppt_modeled_USGS),
                                    Salinity_ppt_modeled_USGS,
                                    NA))),
-         Salinity_ppt_filled = zoo::na.approx(Salinity_ppt_filled, 
+         Salinity_daily_ave_ppt = zoo::na.approx(Salinity_ppt_filled, 
                                               rule = 2, 
                                               na.rm = F))
 
 salinity_to_join %>%
-  ggplot(aes(x = Date, y = Salinity_ppt_filled)) +
+  ggplot(aes(x = Date, y = Salinity_daily_ave_ppt)) +
   geom_line() +
   facet_wrap(~SITE_ID)
 
@@ -132,6 +142,7 @@ original_data %>%
   facet_wrap(~SITE_ID)
 
 wtd_to_join <- original_data %>%
+  right_join(date_grid) %>%
   group_by(SITE_ID) %>%
   arrange(Date) %>%
   mutate(WTD_m_filled = zoo::na.approx(WTD_m, rule = 2, na.rm = F))
@@ -146,12 +157,13 @@ NO3
 
 ```{r}
 no3_to_join <- original_data %>%
+  right_join(date_grid) %>%
   group_by(SITE_ID) %>%
   arrange(Date) %>%
-  mutate(Nitrate_mgL_filled = zoo::na.approx(Nitrate_mg_L_USGS, rule = 2, na.rm = F))
+  mutate(NO3_mg_L = zoo::na.approx(Nitrate_mg_L_USGS, rule = 2, na.rm = F))
 
 no3_to_join %>%
-  ggplot(aes(x = Date, y = Nitrate_mgL_filled)) +
+  ggplot(aes(x = Date, y = NO3_mg_L)) +
   geom_line() +
   facet_wrap(~SITE_ID)
 ```
@@ -160,8 +172,9 @@ no3_to_join %>%
 
 ```{r}
 formatted_data <- original_data %>%
-  left_join(salinity_to_join %>% select(SITE_ID, Date, Salinity_ppt_filled)) %>%
-  left_join(no3_to_join %>% select(SITE_ID, Date, Nitrate_mgL_filled)) %>%
+  right_join(date_grid) %>%
+  left_join(salinity_to_join %>% select(SITE_ID, Date, Salinity_daily_ave_ppt)) %>%
+  left_join(no3_to_join %>% select(SITE_ID, Date, NO3_mg_L)) %>%
   left_join(wtd_to_join %>% select(SITE_ID, Date, WTD_m_filled)) %>%
   left_join(metadata %>% 
               select(SITE_ID, Construction_year) %>%
@@ -171,6 +184,8 @@ formatted_data <- original_data %>%
                 Construction_year))) %>%
   rename(site = SITE_ID,
          TA_C = AirTemp_C) %>%
+  group_by(site) %>%
+  arrange(Date) %>%
   mutate(Year = year(Date),
          DOY_disc = yday(Date),
          PAR_umol_m2_day = SW_W_m2 * 2.114,
@@ -179,21 +194,20 @@ formatted_data <- original_data %>%
          CH4_gC_m2_day = CH4_nmol_m2_s   * 12.011 / 1000 / 1000 / 1000,
          CO2_gC_m2_day = NEE_umol_m2_s   * 12.011 / 1000 / 1000,
          SOM_MEM_gC_m3 = 500, #PLACEHOLDER
-         NO3_mg_L = Nitrate_mgL_filled,
-         Salinity_daily_ave_ppt = Salinity_ppt_filled,
          Wetland_age_years = year(Date)-Construction_year,
          LUE = 0.006, #PLACEHOLDER
-         FPAR = 1,
+         FPAR = 0,
+         EVI = zoo::na.approx(EVI, rule = 2, na.rm = F),
          LAI = NA,
          WTD_cm = WTD_m_filled * 100) %>%
   group_by(site) %>%
-  mutate(DOY = as.numeric(difftime(Date, min(Date), units = "days"))) %>%
-  select(all_of(desired_colnames)) %>%
   filter(
     if_all(
       all_of(c("TA_C", "WTD_cm", "EVI", "PAR_umol_m2_day",
                "Salinity_daily_ave_ppt", "NO3_mg_L")),
-      ~ !is.na(.x)))
+      ~ sum(!is.na(.x)) > 0)) %>%
+  mutate(DOY = as.numeric(difftime(Date, min(Date), units = "days"))) %>%
+  select(all_of(desired_colnames))
 
 #### EXPORT ONE FILE PER SITE ####
 
