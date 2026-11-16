@@ -74,5 +74,5 @@ final_comb
 ggsave(
   plot = final_comb,
   file = here::here("03_Figures", "data_presence.png"),
-  width = 9, height = 7
+  width = 9, height = 8
 )

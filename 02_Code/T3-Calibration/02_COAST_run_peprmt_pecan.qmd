@@ -51,8 +51,9 @@ install.packages(c('PEcAn.all', 'PEcAn.PEPRMT'))
 # Alternatively, install from GitHub
 remotes::install_github("pecanproject/pecan", subdir = "base/all", 
                         ref = "develop", force = T)
-remotes::install_github("pecanproject/pecan", subdir = "models/peprmt", 
-                        ref = "develop")
+remotes::install_github("abbylewis/pecan", subdir = "models/peprmt", 
+                        ref = "add_vpd")
+remotes::install_github("abbylewis/PEPRMT-Tidal")
 ```
 
 -   You will also need a valid `pecan.xml` configuration file, such as the example provided: `settings_inputdemo.xml`
@@ -96,7 +97,7 @@ set.seed(20260326)
 logger.setUseConsole(console = TRUE, stderr = FALSE)
 # prints messages with levels INFO or higher (WARNING, ERROR, SEVERE)
 # For even more detail, change to "DEBUG"
-logger.setLevel("INFO")
+logger.setLevel("SEVERE")
 ```
 
 # Settings
@@ -128,6 +129,10 @@ site_info <- site_info |>
       ((abs(lon) + 0.25) %/% 0.5) * 0.5, ifelse(lon > 0, "E", "W")
     )
   )
+
+# Focal variables for plot
+
+focal_vars <- c("CH4_flux", "GPP", "slow_soil_pool_carbon_content")
 ```
 
 -   Next, load the settings template (provided in `raw-data`) and update this template with the specifications provided above
@@ -333,7 +338,7 @@ model_output_marginal <- purrr::map2_dfr(
     PEcAn.utils::read.output(
       runid = id, outdir = dir,
       start.year = NA, end.year = NA,
-      variables = "CH4_flux",
+      variables = focal_vars,
       dataframe = TRUE,
       verbose = FALSE,
       print_summary = FALSE
@@ -349,30 +354,41 @@ Summarize and visualize outputs
 ```{r vis-marginal}
 # Summarize
 model_output_marginal |>
+  pivot_longer(focal_vars, names_to = "variable", values_to = "value") |>
   mutate(site_id = sub("ENS-\\d+-", "", run_id)) |>
-  group_by(site_id, year) |>
+  group_by(site_id, year, variable) |>
   summarize(
-    mean_CH4 = mean(CH4_flux, na.rm = TRUE),
-    q5 = quantile(CH4_flux, 0.05, na.rm = TRUE),
-    q95 = quantile(CH4_flux, 0.95, na.rm = TRUE),
+    mean = mean(value, na.rm = TRUE),
+    q5 = quantile(value, 0.05, na.rm = TRUE),
+    q95 = quantile(value, 0.95, na.rm = TRUE),
     n = n(),
-    n_missing = sum(is.na(CH4_flux))
+    n_missing = sum(is.na(value))
   )
+
+original_data <- readr::read_csv(
+  here::here("01b_Compiled_data","calibration_validation_PEPRMT_filled.csv")) |>
+  mutate(CH4_flux = CH4_nmol_m2_s / 1000 / 1000 * 60 * 60 * 24 * 12.011, # convert to mg/m2/d
+         GPP = -GPP_umol_m2_s / 1000 / 1000 / 1000 * 60 * 60 * 24 * 12.011 # convert to kg/m2/d
+  ) |>
+  rename(posix = Date,
+         site_id = SITE_ID) |>
+  select(all_of(c("site_id", "posix", "CH4_flux", "GPP"))) |>
+  pivot_longer(c("CH4_flux", "GPP"), names_to = "variable", values_to = "value") |>
+  filter(site_id %in% site_info$id)
 
 model_output_marginal |>
   mutate(
     site_id = sub("ENS-\\d+-", "", run_id),
-    CH4_flux = PEcAn.utils::ud_convert(CH4_flux, "kg/m2/s", "mg/m2/d")
+    CH4_flux = PEcAn.utils::ud_convert(CH4_flux, "kg/m2/d", "mg/m2/d")
   ) |>
-  select("site_id", "run_id", "posix", "CH4_flux") |>
+  select(all_of(c("site_id", "run_id", "posix", focal_vars))) |>
+  pivot_longer(focal_vars, names_to = "variable", values_to = "value") |>
   ggplot() +
   aes(x = posix, 
-      y = CH4_flux,
-      group = run_id) +
-  facet_wrap(~site_id, nrow = 1, scales = "free", space = "free_x") +
-  geom_line(alpha = 0.5) +
-  ylab(expression("Methane Flux (mg C"~m^-2~d^-1*")")) +
-  ggtitle("Methane Fluxes Over Time") +
+      y = value) +
+  ggh4x::facet_grid2(variable~site_id, scales = "free", space = "free_x", independent = "y") +
+  geom_line(aes(group = run_id), alpha = 0.5) +
+  geom_point(size = 0.2, color = "red", shape = 21, data = original_data, stroke = 0.2) +
   theme_bw()+
   scale_x_date(date_breaks = "1 year",
                date_labels = "%Y")+
@@ -494,7 +510,7 @@ model_output_mcmc <- purrr::map2_dfr(
     PEcAn.utils::read.output(
       runid = id, outdir = dir,
       start.year = NA, end.year = NA,
-      variables = "CH4_flux",
+      variables = c("CH4_flux", "GPP"),
       dataframe = TRUE,
       verbose = FALSE,
       print_summary = FALSE
@@ -530,8 +546,8 @@ model_output_mcmc |>
       group = run_id) +
   facet_wrap(~site_id, nrow = 1, scales = "free", space = "free_x") +
   geom_line(alpha = 0.5) +
-  ylab(expression("Methane Flux (mg C"~m^-2~d^-1*")")) +
-  ggtitle("Methane Fluxes Over Time") +
+  ylab(expression(CH[4]~" Flux (mg C"~m^-2~d^-1*")")) +
+  ggtitle(CH[4]~"  Fluxes Over Time") +
   theme_bw()+
   scale_x_date(date_breaks = "1 year",
                date_labels = "%Y")+
@@ -554,8 +570,7 @@ bind_rows(MCMC = model_output_mcmc,
   aes(x = posix, 
       y = CH4_flux * 1E6 * 60 * 60 * 24, # Convert from kg/m2/s to mg/m2/d
       group = run_id) +
-  ggh4x::facet_grid2(site_id~Approach, scales = "free", space = "free_x",
-                    independent = "x") +
+  ggh4x::facet_grid2(site_id~Approach, scales = "free") +
   geom_line(alpha = 0.5) +
   ylab(expression("Methane Flux (mg C"~m^-2~d^-1*")")) +
   ggtitle("Methane Fluxes Over Time") +
@@ -565,4 +580,125 @@ bind_rows(MCMC = model_output_mcmc,
   theme(legend.position = "none",
         axis.text.x = element_text(angle = 45, hjust = 1),
         axis.title.x = element_blank())
+```
+
+## VPD
+
+PEPRMT can be run with or without VPD limitation of GPP. Let's try adding that in and see what happens. First we need to update settings.
+
+```{r config-vpd}
+settings <- settings |>
+  setOutDir("input_demo_vpd") |>
+
+  # Propagates the change in outdir through the rest of the settings
+  # TODO also induces a multisettings ensemble block --
+  # why does that show up here but not for marginal?
+  PEcAn.settings::prepare.settings(force = TRUE)
+
+settings$model$jobtemplate <- "raw-data/template_with_vpd.job"
+
+# Export
+write.settings(
+  settings,
+  outputfile = "settings_inputdemo_vpd.xml",
+  outputdir = getwd()
+)
+```
+
+Let's run it!
+
+```{r run-mcmc-vpd}
+settings <- PEcAn.workflow::runModule.run.write.configs(settings)
+
+PEcAn.workflow::runModule_start_model_runs(settings)
+
+runid <- read.csv(file.path(settings$outdir, "runs_manifest.csv"))$run_id
+outdirs <- file.path(settings$outdir, "out", runid)
+model_output_vpd <- purrr::map2_dfr(
+  .x = runid |> setNames(nm = _),
+  .y = outdirs,
+  .f = function(id, dir) {
+    PEcAn.utils::read.output(
+      runid = id, outdir = dir,
+      start.year = NA, end.year = NA,
+      variables = "GPP",
+      dataframe = TRUE,
+      verbose = FALSE,
+      print_summary = FALSE
+    )
+  },
+  .id = "run_id"
+)
+```
+
+Summarize and visualize outputs
+
+```{r vis-vpd}
+original_data2 <- readr::read_csv(
+  here::here("01b_Compiled_data","calibration_validation_PEPRMT_filled.csv")) |>
+  mutate(GPP = -GPP_umol_m2_s / 1000 / 1000 / 1000 * 60 * 60 * 24 * 12.011 # convert to kg/m2/d
+  ) |>
+  rename(posix = Date,
+         site_id = SITE_ID) |>
+  select(all_of(c("site_id", "posix", "GPP"))) |>
+  filter(site_id %in% site_info$id)
+
+model_output_vpd |>
+  mutate(
+    site_id = sub("ENS-\\d+-", "", run_id)) |>
+  select("site_id", "run_id", "posix", "GPP") |>
+  ggplot() +
+  aes(x = posix, 
+      y = GPP) +
+  facet_wrap(~site_id, nrow = 1, scales = "free", space = "free_x") +
+  geom_line(alpha = 0.5, aes(group = run_id)) +
+  geom_point(size = 0.2, color = "red", shape = 21, data = original_data2, stroke = 0.2) +
+  ylab(expression("GPP (mg C"~m^-2~d^-1*")")) +
+  theme_bw()+
+  scale_x_date(date_breaks = "1 year",
+               date_labels = "%Y")+
+  theme(legend.position = "none",
+        axis.text.x = element_text(angle = 45, hjust = 1),
+        axis.title.x = element_blank())
+```
+
+One last visualization comparing the two approaches
+
+```{r vis-both-vpd}
+bind_rows(without_VPD = model_output_mcmc,
+          with_VPD = model_output_vpd,
+          .id = "Approach") |>
+  mutate(site_id = sub("ENS-\\d+-", "", run_id)) |>
+  select("site_id", "run_id", "posix", "GPP", "Approach") |>
+  ggplot() +
+  aes(x = posix, 
+      y = GPP) +
+  ggh4x::facet_grid2(site_id~Approach, scales = "free") +
+  geom_line(alpha = 0.5, aes(group = run_id))  +
+  geom_point(size = 0.2, color = "red", shape = 21, data = original_data2, stroke = 0.2) +
+  ylab(expression("GPP (mg C"~m^-2~d^-1*")")) +
+  theme_bw()+
+  scale_x_date(date_breaks = "1 year",
+               date_labels = "%Y")+
+  theme(legend.position = "none",
+        axis.text.x = element_text(angle = 45, hjust = 1),
+        axis.title.x = element_blank())
+
+bind_rows(without_VPD = model_output_mcmc,
+          with_VPD = model_output_vpd,
+          .id = "Approach") |>
+  mutate(site_id = sub("ENS-\\d+-", "", run_id)) |>
+  select("site_id", "run_id", "posix", "GPP", "Approach") |>
+  pivot_wider(names_from = Approach, values_from = GPP) |>
+  ggplot() +
+  aes(x = without_VPD, 
+      y = with_VPD) +
+  ggh4x::facet_grid2(~site_id, scales = "free") +
+  geom_point() +
+  geom_abline(color = "pink")+
+  ylab("With VPD") +
+  xlab("Without VPD") +
+  theme_bw()+
+  theme(legend.position = "none",
+        axis.text.x = element_text(angle = 45, hjust = 1))
 ```

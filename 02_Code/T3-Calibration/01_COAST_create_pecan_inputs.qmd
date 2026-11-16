@@ -53,13 +53,13 @@ Load data
 ```{r}
 ## Data need to be prepared for model
 
-site_files_in <- here::here("01b_Compiled_data","calibration_validation_PEPRMT_filled.csv")
 site_files_out <- here::here("02_Code", "T3-Calibration", "data", 
                             "site-data-formatted")
 desired_colnames <- colnames(PEPRMT::example_data)
 
 ## Load
-original_data <- readr::read_csv(site_files_in) 
+original_data <- readr::read_csv(
+  here::here("01b_Compiled_data","calibration_validation_PEPRMT_filled.csv")) 
 unique(original_data$SITE_ID)
 
 metadata <- read_csv(
@@ -199,7 +199,9 @@ formatted_data <- original_data %>%
          FPAR = 0,
          EVI = zoo::na.approx(EVI, rule = 2, na.rm = F),
          LAI = NA,
-         WTD_cm = WTD_m_filled * 100) %>%
+         WTD_cm = WTD_m_filled * 100,
+         VPD_kPa = VPD_hPa / 10
+         ) %>%
   group_by(site) %>%
   filter(
     if_all(
@@ -207,7 +209,11 @@ formatted_data <- original_data %>%
                "Salinity_daily_ave_ppt", "NO3_mg_L")),
       ~ sum(!is.na(.x)) > 0)) %>%
   mutate(DOY = as.numeric(difftime(Date, min(Date), units = "days"))) %>%
-  select(all_of(desired_colnames))
+  group_by(site, Year) %>%
+  mutate(SOM_MEM_gC_m3 = ifelse(DOY_disc == min(DOY_disc),
+                                SOM_MEM_gC_m3,
+                                0)) %>%
+  select(all_of(c(desired_colnames, "VPD_kPa")))
 
 #### EXPORT ONE FILE PER SITE ####
 

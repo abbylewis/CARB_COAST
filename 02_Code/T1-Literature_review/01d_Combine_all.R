@@ -36,6 +36,7 @@ unit_dictionary <- tibble::tribble(
   "FCH4_F",              "CH4",                 "CH4_nmol_m2_s",      "ch4",
   "TA_F",                "TA",                  "AirTemp_C",          "af_driver",
   "SW_IN_F",             "SW",                  "SW_W_m2",            "af_driver",
+  "VPD_F",               "VPD",                 "VPD_hPa",            "af_driver",
   "WTD",                 "WTD (AmeriFlux)",     "WTD_m",              "WT",
   "Gage height (ft)",    "Gage height (USGS)",  "GageHeight_ft_USGS", "WT",
   "WaterTemp_C",         "Water temp.",         "WaterTemp_C",        "WT",
