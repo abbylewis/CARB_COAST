@@ -1,6 +1,6 @@
 # Cores Figures
 library(tidyverse)
-library(tidyverse)
+library(sf)
 
 cores <- read_csv("https://raw.githubusercontent.com/Smithsonian/CCN-Data-Library/refs/heads/develop/data/CCN_synthesis/CCN_cores.csv",
                   guess_max = 100000)
@@ -21,6 +21,16 @@ ca_cores <- cores %>%
              y = st_coordinates(.)[, "Y"]) %>% 
   mutate(dating_present = ifelse(!is.na(dates_qual_code), "dating information present", "carbon data only")) %>% 
   filter(! habitat %in% c("mudflat", "seagrass"))
+
+numeber_w_navd88 <- ca_cores %>% 
+  group_by(elevation_method, elevation_datum) %>% 
+  summarise(n = n())
+
+dating_info <- ca_cores %>% 
+  group_by(dating_present) %>% 
+  summarise(n = n())
+
+(numeber_w_navd88)
 
 b <- st_bbox(ca_cores)
 
@@ -70,7 +80,7 @@ ggplot(CA_depths, aes(x = fraction_organic_matter, y = dry_bulk_density)) +
   ylab("Dry bulk density (g/cm^3)") +
   xlab("Organic matter content (fraction)") 
 
-ggsave("figs/OM Content w Depth.jpg", height = 4.25, width = 4.25)
+ggsave("figs/OM and BD.jpg", height = 4.25, width = 4.25)
 
 convertToBqPerKg <- function(value, unit) {
   

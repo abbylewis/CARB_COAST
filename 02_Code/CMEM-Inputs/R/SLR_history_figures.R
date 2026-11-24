@@ -8,6 +8,17 @@ library(rnaturalearthdata)
 CA_lt_gauges <- PEcAn.data.water::noaa_us_gauge_info %>% 
   filter(state == "CA")
 
+CA_lt_datum <- PEcAn.data.water::long_term_tidal_constituents %>% 
+  mutate(station_id = as.character(station_id)) %>% 
+  semi_join(CA_lt_gauges %>% rename(station_id = noaa_id))
+
+CA_lt_datum <- PEcAn.data.water::annual_compiled_datums %>% 
+  mutate(station_id = as.character(station_id)) %>% 
+  semi_join(CA_lt_gauges %>% rename(station_id = noaa_id))
+
+min(year(CA_lt_gauges$startDate))
+mean(year(CA_lt_gauges$startDate))
+
 CA_lt_gauge_scenarios <- PEcAn.data.water::generateFullTidalScenario(
   station_id = CA_lt_gauges$noaa_id,
   run_hindcast = T,
