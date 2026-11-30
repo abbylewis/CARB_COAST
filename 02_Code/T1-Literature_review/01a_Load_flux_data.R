@@ -57,8 +57,11 @@ flux_data <- files_FN[grepl("FLUXMET_DD", files_FN)] %>%
 flux_data_clean <- flux_data %>%
   mutate(Date = as.Date(as.character(TIMESTAMP), format = "%Y%m%d"),
          across(where(is.numeric), ~ na_if(.x, -9999))) %>%
-  select(SITE_ID, Date, NEE_VUT_MEAN, RECO_DT_VUT_MEAN, GPP_DT_VUT_MEAN,
-         TA_F, SW_IN_F, VPD_F, PA_F, WS_F, LE_F_MDS, P_F, PA_F)
+  mutate(NEE_VUT_USTARUNC = (NEE_VUT_84 - NEE_VUT_16)/2) %>%
+  select(SITE_ID, Date, NEE_VUT_REF, NEE_VUT_REF_JOINTUNC, 
+         RECO_DT_VUT_MEAN, GPP_DT_VUT_MEAN, NEE_VUT_USTARUNC, 
+         NEE_VUT_REF_DAY_JOINTUNC, TA_F, SW_IN_F, VPD_F, PA_F, WS_F, 
+         LE_F_MDS, P_F, PA_F)
 
 write_csv(flux_data_clean, here::here("01b_Compiled_data", "Ameriflux_FN.csv"))
 
@@ -82,7 +85,8 @@ flux_data_FN_CH4 <- files_FN_CH4 %>%
 flux_data_FN_CH4_clean <- flux_data_FN_CH4 %>%
   mutate(Date = as.Date(DATETIME_START, format = "%YY-%M-%D %H:%M:%S")) %>%
   group_by(Date, SITE_ID) %>%
-  summarize(FCH4_F = mean(FCH4_F, na.rm = T))
+  summarize(FCH4_F = mean(FCH4_F, na.rm = T),
+            FCH4_F_UNCERTAINTY = mean(FCH4_F_UNCERTAINTY, na.rm = T))
 
 flux_data_FN_CH4_clean %>%
   group_by(SITE_ID) %>%
@@ -180,10 +184,21 @@ comb_data <- flux_data_FN_CH4_clean %>%
   full_join(flux_data_clean) %>%
   full_join(base_data_export) %>%
   left_join(wl) %>%
-  select(SITE_ID, Date, NEE_VUT_MEAN, GPP_DT_VUT_MEAN, RECO_DT_VUT_MEAN,
-         FCH4, FCH4_F, TA_F, SW_IN_F, WTD, VPD_F, LE_F_MDS, P_F, WS_F, PA_F, 
+  select(SITE_ID, Date, NEE_VUT_REF, 
+         NEE_VUT_REF_JOINTUNC, NEE_VUT_REF_DAY_JOINTUNC, NEE_VUT_USTARUNC,
+         GPP_DT_VUT_MEAN, RECO_DT_VUT_MEAN, FCH4, FCH4_F, FCH4_F_UNCERTAINTY,
+         TA_F, SW_IN_F, WTD, VPD_F, LE_F_MDS, P_F, WS_F, PA_F, 
          COND_WATER, WaterTemp_C) %>%
   mutate(across(where(is.numeric), ~ na_if(.x, NaN)))
+
+p <- flux_data %>%
+  filter(NEE_VUT_REF_DAY_JOINTUNC == -9999,
+         !NEE_VUT_REF == -9999)
+  
+p %>%
+  select(where(~ all(is.na(.x) | .x == -9999)))
+
+# Sometimes random uncertainty is -9999, which messes with joint uncertainty
 
 write_csv(comb_data, here::here("01b_Compiled_data", "Combined_flux_data.csv"))
 

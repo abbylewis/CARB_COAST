@@ -29,23 +29,27 @@ metadata <- read_csv(here::here("01b_Compiled_data", "Ameriflux_metadata.csv"),
 #### DEFINE VARIABLE NAMES ####
 
 unit_dictionary <- tibble::tribble(
-  ~Variable,             ~label_figure,         ~label_df,            ~var_type,
-  "NEE_VUT_MEAN",        "NEE",                 "NEE_umol_m2_s",      "co2",
-  "GPP_DT_VUT_MEAN",     "GPP",                 "GPP_umol_m2_s",      "co2",
-  "RECO_DT_VUT_MEAN",    "RECO",                "RECO_umol_m2_s",     "co2",
-  "FCH4_F",              "CH4",                 "CH4_nmol_m2_s",      "ch4",
-  "TA_F",                "TA",                  "AirTemp_C",          "af_driver",
-  "SW_IN_F",             "SW",                  "SW_W_m2",            "af_driver",
-  "VPD_F",               "VPD",                 "VPD_hPa",            "af_driver",
-  "WTD",                 "WTD (AmeriFlux)",     "WTD_m",              "WT",
-  "Gage height (ft)",    "Gage height (USGS)",  "GageHeight_ft_USGS", "WT",
-  "WaterTemp_C",         "Water temp.",         "WaterTemp_C",        "WT",
-  "COND_WATER",          "Cond. (AmeriFlux)",   "Conductivity_uS_cm", "sal",
-  "Salinity (ppt)",      "Sal. (USGS)",         "Salinity_ppt_USGS",  "sal",
-  "Sp. cond. (uS/cm)",   "Cond. (USGS)",        "SpCond_uS_cm_USGS",  "sal",
-  "Specific conductance (uS/cm)","Cond. (USGS)","SpCond_uS_cm_USGS",  "sal",
-  "Nitrate (mg/L)",      "Nitrate (USGS)",      "Nitrate_mg_L_USGS",  "no3",
-  "EVI",                 "EVI",                 "EVI",                "evi"
+  ~Variable,               ~label_figure,         ~label_df,            ~var_type,
+  "NEE_VUT_REF",             "NEE",                 "NEE_umol_m2_s",      "co2",
+  "GPP_DT_VUT_MEAN",         "GPP",                 "GPP_umol_m2_s",      "co2",
+  "RECO_DT_VUT_MEAN",        "RECO",                "RECO_umol_m2_s",     "co2",
+  "NEE_VUT_REF_JOINTUNC",    "NEE uncertainty",     "NEE_JOINTUNC",       "co2",
+  "NEE_VUT_REF_DAY_JOINTUNC","NEE unc. (day)",      "NEE_DT_JOINTUNC",    "co2",
+  "NEE_VUT_USTARUNC",        "NEE unc. (ustar)",    "NEE_USTARUNC",       "co2",
+  "FCH4_F",                  "CH4",                 "CH4_nmol_m2_s",      "ch4",
+  "FCH4_F_UNCERTAINTY",      "CH4 uncertainty",     "CH4_UNC",            "ch4",
+  "TA_F",                    "TA",                  "AirTemp_C",          "af_driver",
+  "SW_IN_F",                 "SW",                  "SW_W_m2",            "af_driver",
+  "VPD_F",                   "VPD",                 "VPD_hPa",            "af_driver",
+  "WTD",                     "WTD (AmeriFlux)",     "WTD_m",              "WT",
+  "Gage height (ft)",        "Gage height (USGS)",  "GageHeight_ft_USGS", "WT",
+  "WaterTemp_C",             "Water temp.",         "WaterTemp_C",        "WT",
+  "COND_WATER",              "Cond. (AmeriFlux)",   "Conductivity_uS_cm", "sal",
+  "Salinity (ppt)",          "Sal. (USGS)",         "Salinity_ppt_USGS",  "sal",
+  "Sp. cond. (uS/cm)",       "Cond. (USGS)",        "SpCond_uS_cm_USGS",  "sal",
+  "Specific conductance (uS/cm)","Cond. (USGS)",    "SpCond_uS_cm_USGS",  "sal",
+  "Nitrate (mg/L)",          "Nitrate (USGS)",      "Nitrate_mg_L_USGS",  "no3",
+  "EVI",                     "EVI",                 "EVI",                "evi"
 )
 
 
@@ -91,7 +95,7 @@ all_data <- flux %>%
 
 complete_data <- flux %>%
   group_by(SITE_ID) %>%
-  filter(!is.na(NEE_VUT_MEAN)) %>%
+  filter(!is.na(NEE_VUT_REF)) %>%
   summarize(start_date = min(Date, na.rm = TRUE),
             end_date = max(Date, na.rm = TRUE),
             .groups = "drop") %>%
